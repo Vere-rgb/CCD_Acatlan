@@ -1,0 +1,807 @@
+
+\documentclass[11pt,oneside,a4paper]{report}
+
+
+% =========================================================
+% CONFIGURACIÓN GENERAL
+
+% =========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.5cm,headheight=16pt,footskip=1.2cm]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{array,tabularx,booktabs,longtable,multirow}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+% =========================================================
+% IDENTIDAD VISUAL ENTERPRISE
+% =========================================================
+\definecolor{Navy}{HTML}{142B45}
+\definecolor{Blue}{HTML}{247BA0}
+\definecolor{Cyan}{HTML}{48A9C5}
+\definecolor{Pale}{HTML}{EAF0F5}
+\definecolor{Ink}{HTML}{263746}
+\definecolor{Muted}{HTML}{667788}
+\definecolor{Line}{HTML}{D6E0E8}
+\definecolor{CodeBG}{HTML}{F3F6F8}
+\definecolor{White}{HTML}{FFFFFF}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Blue,
+  citecolor=Blue,
+  pdftitle={Documento de Arquitectura de Datos y Diseño de Base de Datos},
+  pdfauthor={Equipo 2}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=5pt,topsep=4pt}
+
+% Encabezado y pie
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Muted}\textsf{PROYECTO DBA · FES ACATLÁN}}
+\fancyhead[R]{\small\color{Muted}\textsf{ARQUITECTURA DE DATOS}}
+\fancyfoot[L]{\small\color{Muted}\textsf{Administración de Bases de Datos}}
+\fancyfoot[R]{\small\color{Navy}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height \headrulewidth\hfill}}
+
+% Capítulos y secciones
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{Navy}}
+  {\filleft\Large\color{Blue}\chaptertitlename\ \thechapter}
+  {8pt}
+  {\titlerule\vspace{1.2ex}\Huge}
+  [\vspace{0.8ex}\color{Blue}\titlerule]
+\titlespacing*{\chapter}{0pt}{-12pt}{24pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{Navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{Blue}}{\thesubsection}{0.8em}{}
+
+% Cajas informativas
+\newtcolorbox{infobox}[1][]{
+  enhanced,breakable,colback=Pale,colframe=Blue,
+  boxrule=0.6pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  title=#1,fonttitle=\bfseries\color{Navy}
+}
+\newtcolorbox{statusbox}[1][]{
+  enhanced,breakable,colback=White,colframe=Line,
+  boxrule=0.6pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  title=#1,fonttitle=\bfseries\color{Navy}
+}
+
+% Tablas
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{font=small,labelfont={bf,color=Navy},textfont=it}
+
+% Código
+\lstdefinestyle{sqlstyle}{
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{CodeBG},
+  keywordstyle=\color{Blue}\bfseries,
+  commentstyle=\color{Muted}\itshape,
+  stringstyle=\color{Navy},
+  numbers=left,numberstyle=\tiny\color{Muted},
+  numbersep=8pt,breaklines=true,frame=single,
+  rulecolor=\color{Line},showstringspaces=false,
+  tabsize=2
+}
+\lstset{style=sqlstyle}
+
+% Utilidades
+\newcommand{\projectname}{CCD Acatlán.}
+\newcommand{\docname}{Documento de Arquitectura de Datos y Diseño de Base de Datos.)}
+\newcommand{\placeholder}[1]{\textcolor{Muted}{\textit{[Pendiente de incorporar: #1.]}}}
+
+\begin{document}
+
+\pagenumbering{roman}
+\begin{titlepage}
+\pagecolor{Navy}\color{White}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Blue] (current page.north east) -- ++(-5.2cm,0) -- ++(0,-5.0cm) -- cycle;
+  \fill[Cyan,opacity=.55] (current page.south west) -- ++(0,5.3cm) -- ++(7.0cm,0) -- cycle;
+  \draw[White,opacity=.15,line width=0.8pt]
+    ([xshift=-1.0cm,yshift=-1.0cm]current page.north east) circle (3.0cm);
+  \draw[White,opacity=.12,line width=0.8pt]
+    ([xshift=-1.0cm,yshift=-1.0cm]current page.north east) circle (4.0cm);
+  \foreach \x in {0,...,5}{
+    \foreach \y in {0,...,4}{
+      \fill[White,opacity=.12] ([xshift=1.3cm+\x*0.42cm,yshift=-7.4cm-\y*0.42cm]current page.north west) circle (1.2pt);
+    }
+  }
+\end{tikzpicture}
+
+\vspace*{1.0cm}
+{\Large\bfseries UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO\par}
+\vspace{0.2cm}
+{\large FACULTAD DE ESTUDIOS SUPERIORES ACATLÁN\par}
+\vspace{0.25cm}
+{\color{Cyan}\rule{0.22\textwidth}{2pt}\par}
+\vspace{1.5cm}
+
+{\large\color{Cyan}\bfseries PROYECTO DE ADMINISTRACIÓN DE BASES DE DATOS.\par}
+\vspace{0.6cm}
+{\Huge\bfseries DOCUMENTO DE\\[0.15cm] ARQUITECTURA DE DATOS\par}
+\vspace{0.35cm}
+{\LARGE\color{Cyan}Y DISEÑO DE BASE DE DATOS \par}
+\vspace{0.8cm}
+{\Large\bfseries \projectname\par}
+
+\vfill
+\begin{tcolorbox}[colback=White!8!Navy,colframe=White!35,boxrule=.5pt,arc=1mm]
+\color{White}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{4.1cm}Y@{}}
+Estándares de referencia & ISO/IEC/IEEE 42010 (SAD) e IEEE 1016 (SDD)\\
+Autores & Cantero García Diego, Venegas Reyes Emilio.\\
+Equipo & Equipo 2 \\
+Docente & Josue Castañeda Landa\\
+
+Fecha de entrega & 06/12/2026
+\end{tabularx}
+\end{tcolorbox}
+\vspace{0.5cm}
+{\small\color{White!75}DOCUMENTACIÓN TÉCNICA }
+\end{titlepage}
+\nopagecolor
+\color{Ink}
+
+% =========================================================
+% PRELIMINARES
+% =========================================================
+
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen ejecutivo}
+Este documento presenta la arquitectura de datos y el diseño de base de datos de la plataforma CDD Acatlan orientada a estudiantes de la Facultad de Estudios Superiores Acatlán de la UNAM. Se documentan el alcance del sistema, sus requisitos funcionales y no funcionales, las decisiones arquitectónicas, la organización de esquemas en PostgreSQL, los procesos de ingesta ETL y el diseño lógico de la base de datos.
+
+La propuesta considera una instancia centralizada de PostgreSQL organizada en el esquema \texttt{oltp} junto con procesos ETL por lotes implementados con PySpark / Solenium Python. Buscamos definir, justificar y documentar de manera formal las decisiones arquitectónicas, la vista de componentes, los procesos de ingesta (ETL), el modelado relacional, así como los lineamientos de seguridad y UI de la plataforma. La especificación de requisitos se integra como línea base para fundamentar cada decisión de ingeniería.
+
+% =========================================================
+\chapter{Introducción}
+% =========================================================
+\section{Problematica}
+La comunidad estudiantil  durante los periodos de reinscripción semestral enfrentan dos obstaculos criticos que pueden afectar su trayectoria academica.
+
+\textbf{Informacion docente fragmentada y poco confiable:} Para conocer el desempeño de un
+profesor, el alumnado recurre a grupos en redes sociales, paginas dispersas o recomendaciones
+informales. 
+Esta informacion suele ser escasa, desactualizada o sesgada por opiniones aisladas.
+\textbf{ Complejidad combinatoria en el armado de horarios:} Construir un horario viable exige
+cruzar manualmente la disponibilidad personal del estudiante, priorizar materias recursadas
+o seriadas, evitar tiempos muertos prolongados y preparar al menos tres alternativas de
+respaldo ante la rapida saturacion de grupos.
+\\
+CCD Acatlan resuelve ambos problemas mediante una plataforma web centralizada que com
+bina consulta de metricas docentes objetivas, analisis del historial academico (para inferir materias
+aprobadas, adeudadas y seriacion) y un motor de generacion automatica de horarios personalizados.
+\section{Modulos}
+El sistema se articula en torno a tres módulos integrados:
+
+\begin{enumerate}[label=\textbf{Módulo \arabic* --},leftmargin=2.1cm]
+  \item \textbf{Generación personalizada de horarios:} 
+  Se manejara apartir de un 
+  motor de generacion de horarios y filtros avanzados
+Para resolver el cruce de grupos sin saturar el servidor, el backend ejecuta un algoritmo de
+busqueda con poda temprana (Backtracking + Heuristica de Puntuacion). En una primera fase se descartan de inmediato las combinaciones con traslapes horarios o fuera de las restricciones duras del usuario; en una segunda fase, cada horario valido recibe un puntaje ponderado segun las preferencias seleccionadas, devolviendo las mejores opciones en milisegundos.\\
+\textbf{Catalogo de Filtros y Preferencias del Estudiante:}
+El generador permite configurar restricciones estrictas y criterios de priorizacion:
+\\
+\textbf{Priorizacion y exclusion de profesores:} Seleccion de docentes preferidos (que suman peso positivo en el puntaje del horario) o bloqueo explıcito de profesores con los que el alumno no desea cursar, apoyandose en las 5 metricas docentes.
+\\
+\textbf{Priorizacion de materias crıticas:} Marcado de asignaturas recursadas o con seriacion bloqueante para garantizar que se incluyan obligatoriamente en todas las propuestas generadas.
+\\
+\textbf{Ventana horaria de estancia en la FES:} Definicion de una hora mınima de entrada y una hora maxima de salida permitida en la Facultad (por ejemplo, franja matutina, vespertina o un rango personalizado adaptado a traslados o trabajo).
+\\
+\textbf{Gestion de bloques libres y control de horas muertas:} Configuracion para penalizar o eliminar los huecos entre clases, o bien para reservar bloques libres especıficos en dıas
+determinados (destinados a comida, servicio social o actividades extracurriculares).
+\\
+\textbf{Dıas libres deseados:} Seleccion de uno o varios dıas de la semana completamente libres de carga academica para reducir costos y tiempos de traslado a la FES.
+\\
+\textbf{Modalidad de horario corrido (compacto):} Restriccion que agrupa las sesiones de cada
+dıa de forma continua, minimizando el tiempo de permanencia total en el plantel.
+\\
+\textbf{Gestion de horarios favoritos y planes de respaldo: }Posibilidad de guardar, comparar y
+fijar multiples horarios en una lista de favoritos (recomendando un mınimo de tres alternativas
+jerarquizadas) para reaccionar de inmediato si un grupo se cierra durante la inscripcion.
+  \item \textbf{Estadísticas de profesores:} La eleccion de profesores deja de basarse en rumores al estructurarse en cinco metricas cuantificables derivadas de las evaluaciones estudiantiles:
+\\
+\textbf{Actividades para despertar el interes:} Frecuencia con la que el docente implementa dinamicas para motivar el aprendizaje al introducir y repasar contenidos nuevos.
+\\
+\textbf{Cobertura del temario:} Proporcion de los contenidos oficiales del programa cubiertos efectivamente durante el semestre.
+\\
+\textbf{Carga de trabajo (promedio de tareas):} Cantidad promedio de tareas, practicas o entregables asignados a lo largo del curso.
+\\
+\textbf{Trato cordial y empatıa: }
+ Porcentaje de estudiantes que reportan un ambiente de respeto,
+apertura y empatıa por parte del docente.
+\\
+\textbf{Dominio de los temas:} Porcentaje de estudiantes que reconocen claridad conceptual y
+dominio tecnico de la asignatura.
+  \item \textbf{Historial académico y seguimiento de trayectoria:} Registro del avance curricular del estudiante, validación de seriaciones y candados académicos, y determinación de materias candidatas para el siguiente periodo.
+\end{enumerate}
+\vspace{9cm}
+\section{Adquisicion de Datos}
+La plataforma esta diseñada para operar bajo dos escenarios institucionales:
+\\
+\textbf{Escenario 1 (Con acceso a bases de datos oficiales):} Se reciben los registros historicos
+de horarios, trayectorias academicas y evaluaciones docentes. Un pipeline distribuido en PySpark procesa estos volumenes por lotes (batch), limpia inconsistencias, calcula las cinco metricas docentes y carga los resultados consolidados en la base de datos de produccion antes del inicio de inscripciones.
+\\
+\textbf{Escenario 2 (Operacion autonoma sin acceso institucional):} Un modulo de extraccion automatizada con Python y Selenium recolecta de forma programada y asıncrona la oferta publica de horarios y grupos. Posteriormente, un flujo ETL normaliza la informacion antes de
+insertarla en la base de datos. Para alimentar las metricas docentes y el historial academico, se habilita un modulo interno de encuestas autenticado mediante correo institucional (limitado
+a una evaluacion por alumno y grupo cursado).
+ la carga inicial de reseñas creadas por usuarios.
+\end{itemize}
+
+
+% =========================================================
+\chapter{Especificacion de requisitos}
+% =========================================================
+\section{Catálogo de requisitos funcionales (RF)}
+\begin{longtable}{@{}p{1.4cm}p{2.2cm}p{10.0cm}@{}}
+\caption{Catálogo de requisitos funcionales}\label{tab:rf}\\
+\toprule
+\textbf{ID} & \textbf{Módulo} & \textbf{Descripción del requisito funcional}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Módulo} & \textbf{Descripción del requisito funcional}\\
+\midrule
+\endhead
+RF-01 & Horarios & Consultar materias, grupos, profesores, salones y bloques horarios de la oferta semestral vigente por carrera.\\
+RF-02 & Horarios & Separar el catálogo permanente de materias de la oferta semestral real, reflejando únicamente las asignaturas abiertas en el periodo.\\
+RF-03 & Horarios & Filtrar grupos seleccionando materias específicas y uno o varios profesores preferidos.\\
+RF-04 & Horarios & Filtrar grupos por rango horario deseado dentro de la facultad (hora de entrada y salida) y por días de la semana que el alumno desea mantener libres.\\
+RF-05 & Horarios & Generar combinaciones de horarios libres de traslapes, permitiendo definir bloques de horas libres entre clases o solicitar horarios continuos (sin tiempos muertos).\\
+RF-06 & Horarios & Combinar cualquiera de los filtros mencionados  en una sola búsqueda y presentar múltiples alternativas clasificadas.\\
+RF-07 & Estadisticas & Mantener un catálogo único de profesores a nivel facultad, unificando la identidad de docentes que imparten clases en distintas carreras y asignaturas.\\
+RF-08 & Estadisticas &Contestar los filtros dados para la recomendacion de profesores.\\
+RF-09 & Estadisticas & Consultar las estadisticas de profesores de los filtros previos.\\
+RF-10 & Historial & Asociar al estudiante y  distinguir entre semestre curricular de referencia y avance real (trayectorias no lineales).\\
+RF-11 & Historial & Evaluar reglas de seriación directa y candados académicos contra el historial del estudiante y la oferta vigente para determinar las materias candidatas a inscribir.\\
+RF-12 & Ingesta & Soportar la extracción por lotes desde tres bases de datos externas (Escenario 1) o apartir de una extraccion web (Escenario 2) hacia el mismo núcleo de datos.\\
+\bottomrule
+\end{longtable}
+\vspace{2cm}
+\section{Catálogo de requisitos no funcionales (RNF)}
+\begin{longtable}{@{}p{1.5cm}p{2.5cm}p{9.6cm}@{}}
+\caption{Catálogo de requisitos no funcionales}\label{tab:rnf}\\
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Descripción del requisito no funcional}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Descripción del requisito no funcional}\\
+\midrule
+\endhead
+RNF-01 & Seguridad y Red & Acceso autenticado mediante cuenta institucional UNAM con contraseñas almacenadas con \textit{hash} seguro. Toda comunicación debe viajar cifrada con TLS~1.3, utilizando consultas parametrizadas para prevenir inyección SQL y políticas de \textit{Rate Limiting} contra extracción masiva.\\
+RNF-02 & Privacidad & Disociación criptográfica (\textit{hash} con \textit{salt}) entre la identidad del estudiante y sus evaluaciones docentes antes de persistirlas, garantizando que ningún reporte público exponga datos personales y permitiendo al usuario eliminar sus datos de sesión.\\
+RNF-03 & Control de Acceso (RBAC) & Separación estricta de privilegios en PostgreSQL bajo el principio de mínimo privilegio mediante roles dedicados: \texttt{rol\_app} (operación web), \texttt{rol\_etl} (carga controlada), \texttt{rol\_grafana} (solo lectura en vistas y \texttt{pg\_stat}), \texttt{rol\_backup} (respaldos) y \texttt{rol\_dba} (administración).\\
+RNF-04 & Rendimiento y Concurrencia & Soportar picos de tráfico estacionales en semanas de inscripción manteniendo una latencia p95/p99 inferior a 300~ms en el generador de horarios, mediante caché en memoria para catálogos, \textit{pool} de conexiones y cálculo combinatorio desacoplado de la base de datos.\\
+RNF-05 & Integridad de Datos & El esquema \texttt{oltp} debe cumplir con Tercera Forma Normal (3FN), integridad referencial estricta, restricciones de dominio (\texttt{CHECK}, \texttt{UNIQUE}), transacciones ACID e indexación estratégica (B-Tree compuestos y parciales).\\
+RNF-06 & Calidad de Datos & Todo lote externo (PySpark o Selenium) debe pasar por limpieza, normalización y validación en memoria antes de ejecutar \texttt{UPSERT} en producción, desviando registros corruptos a Logs de Rechazo (\textit{Dead-Letter}) y aplicando \texttt{ROLLBACK} ante fallos.\\
+RNF-07 & Respaldos y Recuperación & Ejecución automatizada de respaldos con Databasus bajo una política híbrida: respaldo completo semanal y diferenciales diarios durante inscripciones, con compresión y retención local para minimizar RPO y RTO.\\
+RNF-08 & Observabilidad & Monitoreo continuo con Grafana en modo solo lectura para auditar métricas de producto (horarios generados, uso de filtros) e infraestructura (latencia, saturación del \textit{pool}, CPU/RAM y estado de respaldos).\\
+RNF-09 & Portabilidad & Orquestación reproducible de todos los servicios de la capa privada (PostgreSQL, ETL, Backend, Grafana y Databasus) mediante contenedores Docker para facilitar el despliegue y el escalamiento elástico.\\
+
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\chapter{Arquitectura de datos y vista de componentes}
+% =========================================================
+\section{Esquema de arquitectura:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{EsquemadeArquitectura.png}
+    \caption{Diagrama de arquitectura}
+    \label{fig:placeholder}
+\end{figure}
+\textbf{Arquitectura centralizada en PostgreSQL con capa de ingesta desacoplada.}
+Dado que 17 licenciaturas y una población potencial de 20,000 estudiantes representan cientos de megabytes y no Big Data en volumen, se descarta una arquitectura distribuida o un Data Lakehouse (Apache Iceberg) para evitar sobreingeniería. Se adopta una instancia centralizada de PostgreSQL con un esquema único \texttt{oltp} en 3FN, procesos ETL por lotes en Python (Selenium y PySpark) y herramientas dedicadas para observabilidad y respaldos.
+\vspace{7cm}
+
+\section{Vista de componentes y responsabilidades}
+\begin{longtable}{@{}p{2.7cm}p{2.6cm}p{8.3cm}@{}}
+\caption{Componentes y responsabilidades}\label{tab:componentes}\\
+\toprule
+\textbf{Componente} & \textbf{Tecnología} & \textbf{Responsabilidad y justificación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Componente} & \textbf{Tecnología} & \textbf{Responsabilidad y justificación}\\
+\midrule
+\endhead
+Capa Pública (Frontend) & Web App  & Interfaz de acceso para el estudiante UNAM. Permite consultar las 5 métricas docentes, gestionar el historial académico, configurar filtros y visualizar horarios generados.\\
+Backend / API & API REST & Gestiona autenticación institucional UNAM, operaciones CRUD ACID (\texttt{rol\_app}), caché de catálogos y ejecución del motor combinatorio de horarios en memoria (poda temprana) para no saturar la CPU de PostgreSQL.\\
+Capa de Ingesta ETL & Python (Selenium / PySpark) & Extrae datos en modalidad \textit{batch} desde las BDs externas (Caso 1) o portales HTML de horarios (Caso 2). Realiza la limpieza, normalización y validación estricta en memoria antes de ejecutar cargas \texttt{UPSERT} transaccionales (\texttt{rol\_etl}).\\
+Logs de Rechazo & Archivos CSV / Logs & Mecanismo de auditoría (\textit{Dead-Letter}) que captura registros mal formados o inconsistentes descartados durante el ETL, aplicando \textit{rollback} para proteger la integridad de producción.\\
+Núcleo de Datos & PostgreSQL & Almacena de forma centralizada el esquema \texttt{oltp} en 3FN, índices compuestos y vistas de métricas, garantizando transacciones ACID, integridad referencial y control de acceso basado en roles (RBAC).\\
+Observabilidad y Monitoreo & Grafana & Conectado en modo solo lectura (\texttt{rol\_grafana}) a vistas y estadísticas del motor (\texttt{pg\_stat}). Presenta dos tableros: 1) Métricas de negocio (evaluaciones y uso de filtros) y 2) Monitoreo de BD (latencia, conexiones y CPU).\\
+Respaldos Automatizados & Databasus & Ejecuta respaldos programados (\textit{dumps} completos y diferenciales mediante \texttt{rol\_backup}), aplicando compresión y políticas de retención hacia el almacenamiento local de backups.\\
+Infraestructura & Docker & Orquesta de forma reproducible los contenedores de la capa privada (PostgreSQL, ETL, Backend, Grafana y Databasus) en un entorno aislado.\\
+\bottomrule
+\end{longtable}
+\vspace{3cm}
+\section{Arquitectura interna en PostgreSQL (Esquema único \texttt{oltp})}
+Al delegar la limpieza y validación previa a PySpark y descartar esquemas redundantes para el volumen actual de la facultad, la instancia centralizada opera sobre un esquema único \texttt{oltp} estructurado en tres capas lógicas:
+
+
+\begin{enumerate}
+  \item \textbf{Tablas base en Tercera Forma Normal (3FN):} Almacenan las entidades núcleo (Carreras, Planes, Materias, Profesores, Grupos, Horarios, Historial y Evaluaciones). Se elige 3FN como punto de equilibrio óptimo entre eliminación de anomalías durante las cargas \texttt{UPSERT} y velocidad de lectura, evitando la fragmentación excesiva de \texttt{JOIN}s de formas normales superiores (4FN/5FN).
+  \item \textbf{Indexación estratégica:} Índices compuestos tipo B-Tree sobre \texttt{(materia\_id, semestre)}, \texttt{(profesor\_id, materia\_id)} y bloques horarios, además de índices parciales sobre grupos activos para resolver los filtros en milisegundos.
+  \item \textbf{Vistas de métricas y aislamiento por roles (RBAC):} Vistas (o Vistas Materializadas) que consolidan las cinco métricas docentes y el índice de reprobación. Esto permite que Grafana (\texttt{rol\_grafana}) consuma indicadores agregados y anónimos sin tener permisos de lectura sobre tablas con datos personales del alumnado.
+\end{enumerate}
+
+ 
+\chapter{Diseño lógico de base de datos (modelo entidad-relación)}
+\section{Diagrama entidad-relacion}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{EDR.png}
+    \caption{Diagrama Entidad-Relacion CCD Acatlan}
+    \label{fig:placeholder}
+\end{figure}
+\vspace{2cm}
+\section{Diccionario de datos}
+El modelo lógico en PostgreSQL (esquema \texttt{oltp}) está normalizado en \textbf{Tercera Forma Normal (3FN)} y se compone de \textbf{14 tablas} vinculadas mediante \textbf{24 llaves foráneas}. Esta estructura separa el catálogo maestro invariante de asignaturas de la oferta semestral, desglosa los horarios por día para soportar bloques asimétricos, aísla el registro comodín \texttt{POR ASIGNAR} de las métricas docentes y garantiza el anonimato de las evaluaciones mediante \textit{hashing} criptográfico.
+
+{
+\footnotesize
+\renewcommand{\_}{\textunderscore\allowbreak}
+\begin{longtable}{@{}
+  >{\raggedright\arraybackslash}p{3.5cm}
+  >{\raggedright\arraybackslash}p{4.3cm}
+  >{\raggedright\arraybackslash}p{7.2cm}@{}}
+\caption{Diccionario de datos del esquema \texttt{oltp} (versión 3FN)}\label{tab:diccionario}\\
+\toprule
+\textbf{Tabla} & \textbf{Propósito y reglas} & \textbf{Atributos clave, restricciones e índices}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tabla} & \textbf{Propósito y reglas} & \textbf{Atributos clave, restricciones e índices}\\
+\midrule
+\endhead
+\texttt{usuarios} & Control de acceso (RBAC) para estudiantes, docentes y administradores. & \textbf{PK:} \texttt{id}. \texttt{correo\_institucional} (\texttt{UNIQUE}), \texttt{nombre\_completo}, \texttt{password\_hash}, \texttt{rol} (\texttt{'estudiante'}, \texttt{'profesor'}, \texttt{'admin'}), \texttt{activo}.\\
+\addlinespace[4pt]
+
+\texttt{profesores} & Catálogo maestro de docentes. Incluye registro comodín único \texttt{POR ASIGNAR} excluido de evaluaciones. & \textbf{PK:} \texttt{id}. \textbf{FK:} \texttt{usuario\_id} (\texttt{UNIQUE}, \texttt{NULL} $\rightarrow$ \texttt{usuarios.id}). \texttt{nombre\_completo}, \texttt{es\_por\_asignar} (\texttt{boolean}), \texttt{activo}.\\
+\addlinespace[4pt]
+
+\texttt{semestres} & Catálogo cronológico precargado desde ciclos históricos hasta el periodo activo. & \textbf{PK:} \texttt{id}. \texttt{clave} (\texttt{UNIQUE}, ej. \texttt{'2027-1'}), \texttt{fecha\_inicio}, \texttt{fecha\_fin}, \texttt{es\_actual}.\\
+\addlinespace[4pt]
+
+\texttt{asignaturas} & Catálogo maestro invariante del plan de estudios; evita duplicar nombres y créditos por ciclo. & \textbf{PK:} \texttt{clave} (\texttt{varchar(20)}). \texttt{nombre}, \texttt{semestre\_plan} (1--10), \texttt{creditos}, \texttt{es\_optativa}, \texttt{activa}.\\
+\addlinespace[4pt]
+
+\texttt{seriacion\_materias} & Reglas de antecedencia académica entre asignaturas del plan de estudios. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{clave\_materia\_objetivo}, \texttt{clave\_materia\_requisito} ($\rightarrow$ \texttt{asignaturas.clave}). \texttt{tipo\_seriacion}. \textbf{UQ:} \texttt{(clave\_materia\_objetivo, clave\_materia\_requisito)}.\\
+\addlinespace[4pt]
+
+\texttt{materias} & Oferta semestral seleccionable; vincula asignatura, docente y grupo informativo. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{semestre\_id}, \texttt{clave\_asignatura}, \texttt{profesor\_id}. \texttt{grupo}, \texttt{cupo\_referencia}, \texttt{activa}. \textbf{UQ:} \texttt{(semestre\_id, clave\_asignatura, grupo)}. \textbf{IDX:} \texttt{(clave\_asignatura, semestre\_id)}, \texttt{(profesor\_id, clave\_asignatura)}, \texttt{(activa)}.\\
+\addlinespace[4pt]
+
+\texttt{materia\_horarios} & Desglose diario de horarios y salones; soporta duraciones variables y detección de traslapes. & \textbf{PK:} \texttt{id}. \textbf{FK:} \texttt{materia\_id} ($\rightarrow$ \texttt{materias.id}). \texttt{dia\_semana} (1=Lun a 6=Sáb), \texttt{hora\_inicio}, \texttt{hora\_fin}, \texttt{salon}. \textbf{UQ:} \texttt{(materia\_id, dia\_semana, hora\_inicio)}. \textbf{IDX:} \texttt{(dia\_semana, hora\_inicio, hora\_fin)}.\\
+\addlinespace[4pt]
+
+\texttt{historial\_academico} & Trayectoria académica del estudiante validada contra asignaturas y semestres históricos. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{usuario\_id}, \texttt{clave\_asignatura}, \texttt{semestre\_id}. \texttt{estatus} (\texttt{'aprobada'}, \texttt{'reprobada'}, \texttt{'cursando'}), \texttt{es\_recursamiento}. \textbf{UQ:} \texttt{(usuario\_id, clave\_asignatura, semestre\_id)}. \textbf{IDX:} \texttt{(usuario\_id, estatus)}.\\
+\addlinespace[4pt]
+
+\texttt{horarios\_favoritos} & Combinaciones prevalidades sin traslapes guardadas como planes de respaldo (mín. 3). & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{usuario\_id}, \texttt{semestre\_id}. \texttt{nombre\_plan}, \texttt{prioridad}, \texttt{puntaje\_heuristico} (\texttt{decimal(6,2)}), \texttt{filtros\_aplicados} (\texttt{jsonb}).\\
+\addlinespace[4pt]
+
+\texttt{horario\_favorito\_materias} & Tabla puente entre un horario favorito y las materias que lo integran. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{horario\_favorito\_id}, \texttt{materia\_id}. \texttt{es\_prioritaria} (\texttt{boolean}). \textbf{UQ:} \texttt{(horario\_favorito\_id, materia\_id)}.\\
+\addlinespace[4pt]
+
+\texttt{evaluaciones\_docentes} & Respuestas individuales anonimizadas de encuestas; bloqueada para \texttt{es\_por\_asignar = true}. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{profesor\_id}, \texttt{materia\_id}, \texttt{semestre\_id}. \texttt{hash\_alumno\_materia} (\texttt{UNIQUE}, SHA-256 con \textit{salt}), \texttt{actividades\_interes}, \texttt{cobertura\_temario}, \texttt{carga\_trabajo\_tareas}, \texttt{trato\_cordial\_empatia}, \texttt{dominio\_temas}, \texttt{es\_anomalia}. \textbf{IDX:} \texttt{(profesor\_id, materia\_id)}.\\
+\addlinespace[4pt]
+
+\texttt{metricas\_docentes\_consolidadas} & Estructura precalculada de las 5 métricas para lectura rápida en caché e inscripciones. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{profesor\_id}, \texttt{clave\_asignatura}. \texttt{total\_evaluaciones}, \texttt{tiene\_historial\_suficiente}, \texttt{prom\_actividades\_interes}, \texttt{prom\_cobertura\_temario}, \texttt{prom\_carga\_tareas}, \texttt{pct\_trato\_cordial}, \texttt{pct\_dominio\_temas}. \textbf{UQ:} \texttt{(profesor\_id, clave\_asignatura)}.\\
+\addlinespace[4pt]
+
+\texttt{reportes\_metricas\_docentes} & Gestión de quejas, autoevaluaciones o solicitudes de auditoría docente por métrica. & \textbf{PK:} \texttt{id}. \textbf{FKs:} \texttt{profesor\_id}, \texttt{materia\_id}, \texttt{semestre\_id}, \texttt{revisado\_por\_admin\_id} ($\rightarrow$ \texttt{usuarios.id}). \texttt{tipo\_reporte}, \texttt{metrica\_de\_reporte}, \texttt{motivo\_o\_detalle}, \texttt{evidencia\_url}, \texttt{estatus}. \textbf{IDX:} \texttt{(profesor\_id, semestre\_id)}.\\
+\addlinespace[4pt]
+
+\texttt{auditoria\_etl\_cargas} & Bitácora persistente de ejecuciones de ingesta (PySpark y Selenium) y conteo de anomalías. & \textbf{PK:} \texttt{id}. \textbf{FK:} \texttt{semestre\_id}. \texttt{origen\_ingesta} (\texttt{'pyspark\_oficial'}, \texttt{'selenium\_scraper'}), \texttt{registros\_procesados}, \texttt{anomalias\_detectadas}, \texttt{estatus}, \texttt{mensaje\_resumen}.\\
+\bottomrule
+\end{longtable}
+}
+
+
+
+% =========================================================
+\chapter{Modelado funcional y de comportamiento (UML)}
+% =========================================================
+
+Para traducir los requisitos funcionales y la arquitectura técnica en interacciones concretas, este capítulo presenta las vistas de comportamiento del sistema \textbf{CCD Acatlán}. A través de los diagramas de casos de uso, procesos y secuencia se delimitan las fronteras operativas de la plataforma, separando la experiencia directa del estudiante de los flujos críticos de ingesta, saneamiento y observabilidad gestionados por el Administrador / DBA.
+
+\section{Definición de actores del sistema}
+La interacción con la plataforma involucra dos actores humanos principales y dos sistemas externos que actúan como proveedores de información según el escenario de despliegue:
+
+\begin{longtable}{@{}p{3.2cm}p{2.6cm}p{7.8cm}@{}}
+\caption{Catálogo de actores del sistema}\label{tab:actores}\\
+\toprule
+\textbf{Actor} & \textbf{Tipo} & \textbf{Rol y responsabilidad dentro del sistema}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Actor} & \textbf{Tipo} & \textbf{Rol y responsabilidad dentro del sistema}\\
+\midrule
+\endhead
+Estudiante UNAM & Actor primario & Usuario final de la FES Acatlán. Consulta métricas docentes, carga su historial académico, genera y resguarda horarios personalizados, gestiona la privacidad de su sesión y registra evaluaciones docentes verificadas.\\
+Administrador / DBA & Actor primario & Responsable de la confiabilidad operativa. Supervisa la ingesta dual de datos, audita inconsistencias en los registros y monitorea en Grafana tanto las métricas de producto como la salud de la infraestructura y respaldos.\\
+Bases de Datos Oficiales & Sistema externo (Escenario 1) & Repositorios institucionales que suministran lotes históricos de horarios, trayectorias académicas y evaluaciones docentes para su procesamiento \textit{batch} mediante PySpark.\\
+Portal Público de Horarios (FES) & Sistema externo (Escenario 2) & Fuente web pública de la facultad desde la cual se extrae de forma programada y asíncrona la oferta vigente de grupos y horarios mediante Selenium.\\
+\bottomrule
+\end{longtable}
+\vspace{2cm}
+\section{Diagramas de casos de uso}
+Con el fin de mantener claridad visual y reflejar la separación de responsabilidades de la arquitectura, el modelo de casos de uso se divide en dos diagramas complementarios: la vista orientada al estudiante y la vista de operación y gestión de datos.
+
+\subsection{Diagrama 1: Casos de uso del estudiante}
+Este diagrama modela todas las interacciones directas del estudiante de la FES Acatlán dentro de la plataforma. El estudiante figura como único actor, ya que esta vista se enfoca exclusivamente en cómo el sistema resuelve sus dos problemas principales: conocer objetivamente el desempeño docente y construir un horario académicamente viable.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+    \caption{Diagrama de caso de usos de estudiante}
+    \label{fig:placeholder}
+\end{figure}
+
+
+Las interacciones del alumnado se agrupan en cuatro bloques funcionales:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Informarse y preparar sus datos:}
+  \begin{itemize}
+    \item \textbf{Consultar métricas docentes:} Permite visualizar las cinco métricas cuantificables de cada profesor (actividades de interés, cobertura del temario, carga de trabajo, trato cordial y dominio de los temas), sustituyendo recomendaciones informales por evidencia estructurada.
+    \item \textbf{Cargar historial académico:} Habilita al sistema para inferir automáticamente las materias aprobadas, las asignaturas adeudadas y las reglas de seriación aplicables al estudiante.
+    \item \textbf{Eliminar datos de sesión:} Otorga al alumno control total para borrar sus datos en cualquier momento. Por tratarse de una garantía directa de privacidad, se conecta directamente al actor sin depender de otro caso de uso.
+  \end{itemize}
+
+  \item \textbf{Generar su horario (núcleo del sistema):}
+  \begin{itemize}
+    \item \textbf{Generar horarios sin traslapes:} Constituye el caso de uso central. El motor descarta combinaciones con empalmes físicos y asigna un puntaje ponderado a las opciones válidas conforme a las preferencias elegidas.
+    \item \textbf{Configurar filtros y preferencias (\textit{«extend»}):} Incluye la priorización o bloqueo de profesores, marcado de materias críticas, ventana horaria de estancia en la FES, días libres, modalidad de horario corrido y control de horas muertas. Se modela como extensión porque el alumno puede generar propuestas sin configurar filtros previos.
+    \item \textbf{Aplicar relajación guiada (\textit{«extend»}):} Se activa únicamente cuando las restricciones configuradas son tan estrictas que no existe ninguna combinación posible; el sistema identifica qué restricción ocasionó el conflicto y propone las alternativas más cercanas.
+  \end{itemize}
+
+  \item \textbf{Conservar sus opciones:}
+  \begin{itemize}
+    \item \textbf{Guardar horario favorito (\textit{«extend»}):} Operación opcional mediante la cual el estudiante decide qué propuestas generadas desea conservar.
+    \item \textbf{Gestionar favoritos y planes de respaldo:} Permite comparar, jerarquizar y fijar un mínimo de tres alternativas de horario para reaccionar de inmediato si un grupo se satura durante el periodo de inscripción oficial.
+  \end{itemize}
+
+  \item \textbf{Evaluar a un docente:}
+  \begin{itemize}
+    \item \textbf{Registrar evaluación docente:} Aplica en el escenario autónomo sin acceso a bases institucionales, donde las cinco métricas se alimentan mediante encuestas internas.
+    \item \textbf{Autenticarse con correo institucional (\textit{«include»}):} Paso obligatorio para validar la identidad del alumno y restringir la participación a una sola evaluación por grupo cursado, mitigando ataques de \textit{review bombing}.
+  \end{itemize}
+\end{enumerate}
+\vspace{7cm}
+\subsection{Diagrama 2: Casos de uso de datos y operación (Administrador / DBA)}
+A diferencia de la vista anterior, este diagrama describe los mecanismos internos mediante los cuales la plataforma obtiene, depura y mantiene datos confiables en producción. Participan tres actores: el Administrador / DBA y los dos sistemas externos proveedores de información (las bases de datos oficiales y el portal público de horarios de la FES).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{UcDba.png}
+    \caption{Diagrama de casos de uso de administrador}
+    \label{fig:placeholder}
+\end{figure}
+
+El comportamiento operativo se estructura en tres dimensiones:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Adquisición de datos (Ingesta dual):}
+  \begin{itemize}
+    \item \textbf{Escenario 1 (Con acceso institucional):} Las bases de datos oficiales alimentan una ingesta por lotes ejecutada con PySpark, encargada de limpiar registros, calcular las cinco métricas docentes y consolidar la carga en producción antes del inicio de inscripciones.
+    \item \textbf{Escenario 2 (Sin acceso institucional):} Un extractor automatizado con Selenium obtiene la oferta pública de horarios del portal de la FES de manera programada y asíncrona, evitando consultas en tiempo real por cada usuario.
+  \end{itemize}
+
+  \item \textbf{Validación y saneamiento de registros:}
+  \begin{itemize}
+    \item \textbf{Validar y limpiar registros (\textit{«include»}):} Etapa obligatoria compartida por ambas rutas de ingesta. Detecta y corrige inconsistencias de origen como grupos sin profesor asignado, horarios empalmados o claves duplicadas.
+    \item \textbf{Registrar anomalías en auditoría (\textit{«extend»}):} Se ejecuta únicamente cuando el saneamiento detecta un registro incompleto o anómalo. En lugar de descartar la información y romper el flujo, los registros incompletos se normalizan bajo un identificador controlado y la incidencia queda documentada.
+  \end{itemize}
+\vspace{2cm}
+  \item \textbf{Supervisión y observabilidad del Administrador / DBA:}
+  \begin{itemize}
+    \item \textbf{Monitorear métricas de producto e infraestructura:} Permite consultar en Grafana el volumen de horarios generados, la latencia del motor combinatorio, la saturación del \textit{pool} de conexiones, el consumo de CPU y memoria, así como el estado de los respaldos automatizados en Databasus.
+    \item \textbf{Auditar anomalías de datos:} Facilita la revisión periódica de los tableros de auditoría donde se concentran las inconsistencias detectadas durante los procesos ETL para su corrección oportuna.
+  \end{itemize}
+\end{enumerate}
+
+
+% =========================================================
+% FRAGMENTO: DIAGRAMAS DE PROCESOS Y DE SECUENCIA
+% Proyecto CCD Acatlán - Documento de Arquitectura de Datos
+%
+% USO: reemplaza en ProyectoDBa.tex las secciones
+%   \section{Diagramas de procesos}
+%   \section{Diagramas de secuencia}
+% por \input{diagramas_procesos_secuencia} (o pega su contenido).
+% Requiere los paquetes y macros del preámbulo original:
+%   longtable, booktabs, enumitem, float, graphicx, tcolorbox (infobox)
+%   y el comando \placeholder.
+%
+% IMÁGENES: exporta cada diagrama (Mermaid Live Editor -> PNG) con
+% estos nombres exactos y el documento los insertará solo; si el
+% archivo no existe, se muestra un marcador de pendiente.
+%   DiagramaProceso_Horarios.png
+%   DiagramaProceso_ETL.png
+%   DiagramaSecuencia_Horarios.png
+%   DiagramaSecuencia_Evaluacion.png
+% =========================================================
+
+\providecommand{\figdiagrama}[5]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}{\placeholder{#3}}
+    \caption{#4}
+    \label{#5}
+  \end{figure}}
+
+% =========================================================
+\section{Diagramas de procesos}
+% =========================================================
+Los diagramas de procesos describen la \textbf{lógica de decisión} de los dos flujos críticos de \textbf{CCD Acatlán}: la generación combinatoria de horarios del lado del estudiante y el ciclo de ingesta ETL del lado del Administrador / DBA. Cada diagrama se organiza en \textit{carriles} (\textit{subgraphs}), uno por componente de la arquitectura definida en la Tabla~\ref{tab:componentes}, de modo que se aprecia qué componente ejecuta cada paso y dónde ocurren las decisiones y los manejos de excepción. El intercambio de mensajes entre componentes se detalla después en los diagramas de secuencia.
+
+% ---------------------------------------------------------
+\subsection{Proceso 1: Generación de horarios y relajación guiada}
+% ---------------------------------------------------------
+El flujo muestra cómo la capa de aplicación desacopla la lectura de catálogos del cálculo combinatorio para responder en milisegundos sin saturar el motor relacional, y cómo garantiza una salida útil incluso cuando el alumno configura restricciones contradictorias.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{ProcesosGen.png}
+    \caption{Diagrama de procesos de generacion de horarios}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\begin{longtable}{@{}p{3.0cm}p{3.4cm}p{8.2cm}@{}}
+\caption{Componente responsable de cada etapa del Proceso 1}\label{tab:proc1_comp}\\
+\toprule
+\textbf{Etapa} & \textbf{Componente} & \textbf{Responsabilidad}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Etapa} & \textbf{Componente} & \textbf{Responsabilidad}\\
+\midrule
+\endhead
+1. Oferta candidata & Frontend, Backend / API, PostgreSQL & El alumno carga o recupera su historial; el Backend valida seriaciones (RF-12) y filtra las materias candidatas contra la oferta vigente servida desde caché.\\
+2. Restricciones & Frontend & Captura de restricciones duras y preferencias blandas.\\
+3. Búsqueda & Backend / API (memoria) & \textit{Backtracking} con poda temprana, sin consultar PostgreSQL por cada combinación.\\
+4. Factibilidad y relajación & Backend / API, Frontend & Puntaje heurístico si hay resultados; diagnóstico del conflicto y propuesta de relajación si no los hay.\\
+5. Respaldo & Backend / API, PostgreSQL & Persistencia en \texttt{horarios\_favoritos} con \texttt{rol\_app}.\\
+\bottomrule
+\end{longtable}
+
+El proceso se ejecuta en cinco etapas:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Preparación de oferta candidata:} A partir del historial académico del estudiante, el sistema valida las reglas de seriación y conserva únicamente las materias candidatas presentes en la oferta vigente. El catálogo de la oferta y las métricas consolidadas se sirven desde caché en memoria para evitar lecturas repetitivas sobre \texttt{oltp} (RNF-03).
+  \item \textbf{Configuración de restricciones:} El estudiante define \textit{restricciones duras} (ventana horaria en la FES, días libres, materias críticas o recursadas) y \textit{preferencias blandas} (profesores priorizados o excluidos según las cinco métricas docentes, horario corrido y control de horas muertas). Las duras acotan el espacio de búsqueda; las blandas solo modifican el puntaje.
+  \item \textbf{Búsqueda con poda temprana:} El motor descarta de inmediato cualquier rama con traslapes físicos o que viole una restricción dura, con las variables más restringidas primero. Así se evita la explosión combinatoria de la fuerza bruta.
+  \item \textbf{Evaluación de factibilidad y relajación guiada:} Si existen combinaciones válidas, se calcula un puntaje ponderado y se ordenan las propuestas. Si el resultado es vacío, el sistema identifica la restricción exacta que originó el conflicto y propone una relajación: primero de las preferencias blandas; si la causa es una restricción dura (por ejemplo, una materia recursada que solo se imparte en un día que el alumno quería libre), se solicita al estudiante que modifique esa restricción. El alumno puede aceptar y recalcular, ajustar los filtros manualmente o cancelar el proceso.
+  \item \textbf{Resguardo de planes de respaldo:} El alumno decide si guarda las combinaciones y las jerarquiza en \texttt{horarios\_favoritos} mediante \texttt{rol\_app}. Se recomiendan al menos tres opciones para reaccionar ante el cierre de grupos durante la inscripción oficial.
+\end{enumerate}
+
+% ---------------------------------------------------------
+\subsection{Proceso 2: Ingesta ETL dual, limpieza y auditoría}
+% ---------------------------------------------------------
+Este flujo garantiza que los datos externos nunca corrompan el esquema productivo \texttt{oltp}. Al prescindir de un esquema \texttt{staging}, toda la limpieza y validación ocurre en memoria antes de abrir la transacción de escritura en PostgreSQL (RNF-05).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\linewidth]{ProcesosEtl.png}
+    \caption{Diagrama de procesos de ingesta etl}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{longtable}{@{}p{3.0cm}p{3.4cm}p{8.2cm}@{}}
+\caption{Componente responsable de cada mecanismo del Proceso 2}\label{tab:proc2_comp}\\
+\toprule
+\textbf{Mecanismo} & \textbf{Componente} & \textbf{Responsabilidad}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mecanismo} & \textbf{Componente} & \textbf{Responsabilidad}\\
+\midrule
+\endhead
+Extracción & Capa de ingesta ETL & PySpark (Escenario 1) o Selenium (Escenario 2).\\
+Clasificación & Capa de ingesta ETL & Limpieza en memoria y clasificación por registro: válido, incompleto o corrupto.\\
+Rechazos & Logs de Rechazo & Archivos \textit{Dead-Letter} con los registros corruptos.\\
+Constancia & PostgreSQL & Tabla \texttt{auditoria\_etl\_cargas}.\\
+Carga & PostgreSQL & \texttt{UPSERT} transaccional con \texttt{rol\_etl}; \texttt{ROLLBACK} ante fallo.\\
+Alerta & Grafana & Aviso al Administrador / DBA cuando la carga falla.\\
+Refresco & Backend / API & Renovación de la caché de catálogos.\\
+\bottomrule
+\end{longtable}
+
+El ciclo contempla cuatro mecanismos de control:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Extracción según escenario:} En el Escenario 1, \textbf{PySpark} procesa por lotes las bases oficiales (horarios, trayectorias y evaluaciones). En el Escenario 2, \textbf{Selenium} extrae de forma programada y asíncrona la oferta pública en HTML del portal escolar.
+  \item \textbf{Limpieza y clasificación de anomalías:} Los datos se normalizan en memoria (unificación de nombres de profesores, estandarización de salones y horarios) y cada registro se clasifica en una de tres categorías:
+  \begin{itemize}
+    \item \textit{Válido:} pasa directamente al lote de carga.
+    \item \textit{Incompleto pero utilizable} (por ejemplo, grupos marcados <<Por asignar>>): se normaliza bajo un identificador controlado, se registra en \texttt{auditoria\_etl\_cargas} y se incorpora al lote.
+    \item \textit{Corrupto o irrecuperable:} se desvía a Logs de Rechazo, se registra en \texttt{auditoria\_etl\_cargas} y \textbf{no} avanza a la carga productiva.
+  \end{itemize}
+  La constancia de auditoría se escribe de forma independiente de la transacción de carga, de modo que un \texttt{ROLLBACK} posterior no la elimine.
+  \item \textbf{Carga transaccional atómica:} Los registros válidos y normalizados del lote se insertan o actualizan en \texttt{oltp} mediante \texttt{UPSERT} con \texttt{rol\_etl}, dentro de una transacción ACID. Ante cualquier fallo de integridad o conectividad se ejecuta un \texttt{ROLLBACK} completo que conserva intacta la última versión estable y dispara una alerta en Grafana.
+  \item \textbf{Consolidación y refresco:} Confirmada la transacción, se actualizan las métricas docentes consolidadas y se renueva la caché de catálogos para el periodo vigente.
+\end{enumerate}
+\vspace{2cm}
+% =========================================================
+\section{Diagramas de secuencia}
+% =========================================================
+Mientras los diagramas de procesos muestran \textit{qué se decide}, los de secuencia muestran \textit{quién se comunica con quién y en qué orden}. Participan el estudiante, la capa pública (Frontend), el Backend / API y el núcleo relacional PostgreSQL (\texttt{oltp}). Los bloques \texttt{alt}, \texttt{opt} y \texttt{loop} representan, respectivamente, alternativas excluyentes, pasos opcionales y repeticiones. Toda petición viaja cifrada con TLS~1.3 y autenticada con la cuenta institucional UNAM (RNF-01); el Backend es el único componente que accede a la base de datos con \texttt{rol\_app}.
+
+% ---------------------------------------------------------
+\subsection{Secuencia 1: Generación y resguardo de horarios favoritos}
+% ---------------------------------------------------------
+Este diagrama muestra cómo se cumple el objetivo de baja latencia (RNF-03) durante la semana de inscripciones: las consultas repetitivas de catálogos se absorben en memoria y PostgreSQL solo interviene para leer el historial del alumno y persistir los planes de respaldo. El objetivo operativo de latencia del generador, inferior a 300~ms, se monitorea en Grafana.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{SequenciasHorarios.png}
+    \caption{Diagrama de Secuencias de genaracion de horarios}
+    \label{fig:placeholder}
+\end{figure}
+El intercambio de mensajes sigue cuatro fases:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Validación académica:} El estudiante envía sus filtros; el Backend consulta \texttt{historial\_academico} y \texttt{seriacion\_materias} con \texttt{rol\_app} y determina las asignaturas candidatas. El diagrama supone que el historial ya fue cargado previamente; la carga inicial corresponde a otro flujo.
+  \item \textbf{Cálculo en memoria (\textit{alt}):} Sin cargar la CPU de PostgreSQL, el motor cruza la oferta vigente y las métricas consolidadas alojadas en caché. Si hay opciones válidas, las devuelve ordenadas por puntaje heurístico.
+  \item \textbf{Conflicto y relajación guiada (\textit{alt} / \textit{opt}):} Si las restricciones son excluyentes, el Backend identifica el conflicto y devuelve una sugerencia de relajación con estado \texttt{200 OK}, pues el resultado vacío no es un error del sistema. Si el alumno acepta o ajusta los filtros, se repite el cálculo en memoria con una nueva petición.
+  \item \textbf{Persistencia transaccional (\textit{opt} / \textit{loop}):} Por cada horario que el alumno decide conservar, el Backend abre una transacción ACID que inserta el encabezado en \texttt{horarios\_favoritos} (con su prioridad y los filtros en \texttt{jsonb}) y el detalle en \texttt{horario\_favorito\_materias}. Se recomiendan al menos tres respaldos jerarquizados.
+\end{enumerate}
+
+% ---------------------------------------------------------
+\subsection{Secuencia 2: Registro disociado de evaluación docente}
+% ---------------------------------------------------------
+En el Escenario 2 (operación autónoma), este flujo resuelve dos requisitos críticos: impedir el \textit{review bombing} (una evaluación por alumno y grupo cursado) y proteger la identidad del estudiante ante cualquier consulta o brecha sobre la base de datos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.83\linewidth]{SecuenciaevaluacionDocente.png}
+    \caption{Diagrama de secuencias de evalucion docente}
+    \label{fig:placeholder}
+\end{figure}
+El control de privacidad e integridad se ejecuta en cuatro pasos:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Verificación institucional:} El Backend valida el token de sesión contra \texttt{usuarios} para confirmar que el estudiante pertenece a la comunidad UNAM.
+  \item \textbf{Verificación de elegibilidad:} Se comprueba en \texttt{historial\_academico} que el alumno cursó el grupo que pretende evaluar. Si no lo cursó, la petición se rechaza con \texttt{403 Forbidden}. Sin este paso, cualquier cuenta institucional podría evaluar cualquier grupo y el límite de un voto no frenaría el sabotaje.
+  \item \textbf{Disociación criptográfica:} Antes de escribir en la base de datos, el servidor calcula \texttt{hash\_alumno\_materia} con una función \textit{hash} con clave sobre el identificador del alumno y el del grupo cursado, y almacena únicamente ese valor junto con las cinco métricas, sin columna \texttt{usuario\_id}.
+  \item \textbf{Control de unicidad atómico (\textit{alt}):} La inserción se realiza con una restricción \texttt{UNIQUE} sobre \texttt{hash\_alumno\_materia} y la cláusula \texttt{ON CONFLICT DO NOTHING}. Si no se inserta ninguna fila, la evaluación ya existía y se responde \texttt{409 Conflict}; si se inserta, se responde \texttt{201 Created}. Resolver la unicidad en una sola sentencia evita que dos peticiones simultáneas pasen una verificación previa y dupliquen el voto.
+\end{enumerate}
+
+
+
+% =========================================================
+\chapter{Administración, seguridad y operación de la base de datos}
+% =========================================================
+
+El diseño lógico de un sistema transaccional no garantiza por sí solo su continuidad en producción. Este capítulo documenta las responsabilidades operativas del \textbf{Administrador de Bases de Datos (DBA)} en \textbf{CCD Acatlán}, abarcando el control de acceso basado en roles, la optimización física de consultas, la estrategia de respaldos diferenciales con Databasus y la observabilidad en tiempo real mediante Grafana.
+
+% ---------------------------------------------------------
+\section{Estrategia de seguridad y control de acceso (RBAC)}
+% ---------------------------------------------------------
+La seguridad de la plataforma se implementa en capas: cifrado de comunicaciones mediante \textbf{TLS~1.3}, consultas parametrizadas para erradicar inyección SQL, políticas de \textit{Rate Limiting} en la API y disociación criptográfica (\textit{hash} con \textit{salt}) para desvincular la identidad del estudiante de sus evaluaciones docentes.
+
+A nivel de motor de base de datos, PostgreSQL aplica el \textbf{principio de mínimo privilegio} mediante cinco roles dedicados que aíslan cada superficie de ataque:
+
+\begin{longtable}{@{}p{2.4cm}p{3.2cm}p{8.0cm}@{}}
+\caption{Matriz de roles y privilegios (RBAC) en PostgreSQL}\label{tab:rbac}\\
+\toprule
+\textbf{Rol} & \textbf{Permisos en \texttt{oltp}} & \textbf{Alcance y justificación de seguridad}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Rol} & \textbf{Permisos en \texttt{oltp}} & \textbf{Alcance y justificación de seguridad}\\
+\midrule
+\endhead
+\texttt{rol\_app} & \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE} (restringido) & Utilizado exclusivamente por el Backend / API. Lee catálogos e historiales y escribe únicamente en tablas transaccionales del alumno (\texttt{horarios\_favoritos}, \texttt{evaluaciones\_docentes}, \texttt{historial\_academico}). Sin permisos DDL.\\
+\texttt{rol\_etl} & \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE} & Asignado a los procesos \textit{batch} de PySpark y Selenium. Opera con cargas \texttt{UPSERT} controladas sobre catálogos de oferta, métricas consolidadas y \texttt{auditoria\_etl\_cargas}. No puede eliminar registros ni consultar contraseñas.\\
+\texttt{rol\_grafana} & \texttt{SELECT} (solo vistas y estadísticas) & Acceso estricto de solo lectura sobre vistas agregadas de métricas y vistas del sistema (\texttt{pg\_stat\_*}). Impide que los tableros de monitoreo accedan a tablas con datos personales.\\
+\texttt{rol\_backup} & \texttt{SELECT}, \texttt{pg\_read\_all\_data} & Dedicado a Databasus para ejecutar volcados (\textit{dumps}) consistentes sin capacidad de modificar datos ni estructuras.\\
+\texttt{rol\_dba} & Privilegios administrativos & Cuenta aislada para mantenimiento de esquema (DDL), ajuste de índices, auditoría de incidentes y pruebas de restauración. No se expone a ningún servicio web.\\
+\bottomrule
+\end{longtable}
+% ---------------------------------------------------------
+\section{Optimización de base de datos y manejo de concurrencia}
+% ---------------------------------------------------------
+Dado que la demanda de \textbf{CCD Acatlán} es altamente estacional —baja durante el semestre y con ráfagas intensas en las semanas de inscripción—, el rendimiento se asegura combinando tres mecanismos:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Indexación estratégica:} Se definen índices compuestos tipo \textit{B-Tree} alineados a las cláusulas \texttt{WHERE} y \texttt{JOIN} más frecuentes del motor de horarios y consultas docentes, complementados con índices parciales sobre grupos activos para reducir el tamaño del índice en memoria.
+  \item \textbf{Consolidación de métricas:} Las cinco métricas docentes se consultan desde estructuras precalculadas (\texttt{metricas\_docentes\_consolidadas} o vistas materializadas), evitando recalcular agregaciones (\texttt{AVG}, \texttt{COUNT}) sobre miles de evaluaciones en cada petición.
+  \item \textbf{Desacoplamiento y \textit{pool} de conexiones:} El Backend sirve los catálogos de oferta desde caché en memoria y regula el acceso a PostgreSQL mediante un \textit{pool} de conexiones estricto, manteniendo la latencia baja.
+\end{enumerate}
+
+
+
+% ---------------------------------------------------------
+\section{Política de respaldos y recuperación con Databasus}
+% ---------------------------------------------------------
+Para proteger la continuidad operativa ante fallos de hardware, errores humanos o corrupción lógica, se automatizan los respaldos de PostgreSQL mediante \textbf{Databasus} (operando bajo \texttt{rol\_backup}) con almacenamiento comprimido y política de retención local.
+
+Se adopta una \textbf{política híbrida de respaldos diferenciales}:
+\begin{itemize}
+  \item \textbf{Respaldo completo (\textit{Full Backup}):} Ejecutado semanalmente en ventanas de baja demanda.
+  \item \textbf{Respaldos diferenciales diarios:} Activados durante las semanas críticas de inscripción, periodo de mayor volumen de escritura por registro de encuestas y guardado de horarios favoritos.
+\end{itemize}
+
+\textbf{Justificación técnica (RPO/RTO):} Frente a un esquema incremental —que exige reconstruir una cadena larga de archivos y eleva el riesgo de fallo durante una emergencia—, el esquema diferencial permite restaurar la base de datos en \textbf{dos pasos} (último respaldo completo más el diferencial más reciente), minimizando el Tiempo Objetivo de Recuperación (RTO) y el Punto Objetivo de Recuperación (RPO). Antes de cada periodo semestral, el DBA ejecuta pruebas de restauración en un contenedor aislado para verificar la integridad de los respaldos.
+
+
+
+% ---------------------------------------------------------
+\section{Observabilidad y monitoreo con Grafana}
+% ---------------------------------------------------------
+La observabilidad del sistema se centraliza en \textbf{Grafana}, conectado en modo solo lectura mediante \texttt{rol\_grafana}. El monitoreo se divide en dos tableros complementarios que permiten auditar simultáneamente el valor académico de la plataforma y la salud del motor de base de datos:
+
+\begin{longtable}{@{}p{6.6cm}p{6.6cm}@{}}
+\caption{Indicadores monitoreados en los tableros de Grafana}\label{tab:grafana}\\
+\toprule
+\textbf{Métricas de Negocio (Producto)} & \textbf{Métricas de Administración (Infraestructura)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Métricas de Negocio (Producto)} & \textbf{Métricas de Administración (Infraestructura)}\\
+\midrule
+\endhead
+Volumen de horarios generados por hora y día (detección de horas pico de inscripción). & Latencia p95 y p99 del generador de horarios (objetivo $< 300\text{ ms}$).\\
+Frecuencia de uso de filtros (días libres, horario corrido, bloques libres, ventana en la FES). & Saturación del \textit{pool} de conexiones y detección de consultas lentas en PostgreSQL.\\
+Top de materias y profesores más consultados y agregados a horarios favoritos. & Consumo de CPU y memoria RAM durante las ejecuciones \textit{batch} de PySpark y Selenium.\\
+Tasa de participación en encuestas verificadas y porcentaje de historiales académicos cargados. & Estado, tamaño y duración de respaldos en Databasus, anomalías ETL y tasa de errores HTTP ($4xx/5xx$).\\
+\bottomrule
+\end{longtable}
+% =========================================================
+\chapter{Conclusiones}
+% =========================================================
+
+El diseño de \textbf{CCD Acatlán} demuestra que resolver problemáticas reales de la comunidad estudiantil, la fragmentación de referencias docentes y la complejidad combinatoria del armado de horarios no exige arquitecturas sobredimensionadas, sino decisiones de ingenieria proporcionales al volumen de datos y al comportamiento estacional de la demanda.
+
+A partir del análisis de 17 licenciaturas y una población potencial de 20,000 estudiantes, se comprobó que una instancia centralizada de \textbf{PostgreSQL} bajo un esquema unico \texttt{oltp} normalizado en \textbf{Tercera Forma Normal (3FN)} conformado por 14 tablas y 24 relaciones de integridad referencial ofrece el punto optimo entre consistencia en las cargas y velocidad de consulta. Al separar el catalogo maestro invariante (\texttt{asignaturas}) de la oferta semestral (\texttt{materias}) y desglosar los bloques diarios (\texttt{materia\_horarios}), el modelo absorbe sin anomalías las irregularidades reales de los portales escolares y soporta el cálculo combinatorio con poda temprana y relajación guiada en tiempos inferiores.
+
+Asimismo, la estrategia de \textbf{ingesta dual} (PySpark para escenarios con bases institucionales y Selenium para operación autónoma) garantiza la viabilidad del sistema independientemente del nivel de integración con la facultad. Al delegar la limpieza y validación de esquemas a la memoria del flujo ETL poyado en \texttt{auditoria\_etl\_cargas} y archivos de rechazo (\textit{Dead-Letter}) se eliminó la necesidad de esquemas intermedios redundantes sin comprometer la atomicidad ACID de producción.
+
+Finalmente, el proyecto pone de manifiesto que el \textbf{rol del Administrador de Bases de Datos (DBA)} trasciende la creación de tablas y se convierte en el eje de continuidad operativa:
+\begin{itemize}
+  \item \textbf{Seguridad y privacidad:} El aislamiento estricto mediante cinco roles (RBAC), el cifrado TLS~1.3 y la disociacion criptografica (\texttt{hash\_alumno\_materia}) protegen los datos del alumnado y previenen el \textit{review bombing}.
+  \item \textbf{Rendimiento sostenible:} La combinación de indices compuestos y parciales, metricas docentes consolidadas y cache en memoria permite absorber los picos de concurrencia de las semanas de inscripción sin degradar el motor.
+  \item \textbf{Continuidad y observabilidad:} La automatización de respaldos completos y diferenciales con \textbf{Databasus} (minimizando RPO y RTO) junto con el monitoreo de negocio e infraestructura en \textbf{Grafana} aseguran visibilidad total y capacidad de recuperación ante fallos.
+\end{itemize}
+
+
+
+
+
+\end{document}
