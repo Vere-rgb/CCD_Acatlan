@@ -1,0 +1,290 @@
+
+/* =========================================
+   LAYOUT GENERAL
+========================================= */
+
+.professor-detail-layout {
+  min-height: 100vh;
+  width: 100%;
+  background: #f6f7fb;
+  color: #20243a;
+}
+
+.professor-detail-main {
+  width: calc(100% - 265px);
+  min-height: 100vh;
+  margin-left: 265px;
+  padding: 38px 42px;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.professor-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.professor-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #10283e;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.professor-back-button:hover {
+  color: #159caf;
+}
+
+.professor-detail-breadcrumb {
+  color: #9296a8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.professor-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid #e8edf1;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(16, 40, 62, 0.04);
+}
+
+.professor-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+  border-radius: 16px;
+  background: #e5f8fb;
+  color: #159caf;
+}
+
+.professor-profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.professor-profile-label,
+.professor-section-overline {
+  color: #159caf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.professor-profile-info h1 {
+  margin: 7px 0;
+  color: #10283e;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.professor-profile-info p {
+  margin: 0;
+  color: #85899b;
+  font-size: 14px;
+}
+
+.professor-profile-actions {
+  flex-shrink: 0;
+}
+
+.professor-evaluate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #10283e;
+  color: #eaf5fa;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.professor-evaluate-button:hover {
+  background: #1b405d;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   METRICS SECTION
+========================================= */
+
+.professor-detail-section {
+  margin-top: 34px;
+}
+
+.professor-section-heading {
+  margin-bottom: 20px;
+}
+
+.professor-section-heading h2 {
+  margin: 7px 0;
+  color: #10283e;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.professor-section-heading p {
+  margin: 0;
+  color: #9296a7;
+  font-size: 13px;
+}
+
+.professor-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.professor-detail-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 145px;
+  padding: 20px;
+  border: 1px solid #e8edf1;
+  border-radius: 15px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.professor-detail-metric:hover {
+  border-color: #bceaf0;
+  box-shadow: 0 8px 22px rgba(16, 40, 62, 0.05);
+  transform: translateY(-2px);
+}
+
+.professor-detail-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #e5f8fb;
+  color: #159caf;
+}
+
+.professor-detail-metric span {
+  color: #85899b;
+  font-size: 12px;
+}
+
+.professor-detail-metric strong {
+  color: #10283e;
+  font-size: 16px;
+}
+
+/* =========================================
+   EMPTY / NO DATA
+========================================= */
+
+.professor-no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 22px;
+  padding: 35px 20px;
+  border: 1px dashed #c9e8ed;
+  border-radius: 15px;
+  background: #ffffff;
+  text-align: center;
+  color: #159caf;
+}
+
+.professor-no-data h3 {
+  margin: 12px 0 6px;
+  color: #10283e;
+  font-size: 16px;
+}
+
+.professor-no-data p {
+  max-width: 480px;
+  margin: 0;
+  color: #85899b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+  .professor-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .professor-profile-card {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .professor-detail-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .professor-detail-main {
+    padding: 22px 15px;
+  }
+
+  .professor-detail-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .professor-profile-card {
+    padding: 20px;
+  }
+
+  .professor-profile-info h1 {
+    font-size: 22px;
+  }
+
+  .professor-profile-actions {
+    width: 100%;
+  }
+
+  .professor-evaluate-button {
+    width: 100%;
+  }
+
+  .professor-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
