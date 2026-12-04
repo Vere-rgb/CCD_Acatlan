@@ -1,0 +1,41 @@
+.evaluation-page-layout {
+  min-height: 100vh;
+  background: #f6f7fb;
+}
+
+.evaluation-page-main {
+  width: calc(100% - 265px);
+  min-height: 100vh;
+  margin-left: 265px;
+  padding: 35px 42px;
+  box-sizing: border-box;
+}
+
+.evaluation-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #10283e;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.evaluation-back-button:hover {
+  color: #159caf;
+}
+
+.evaluation-page-error {
+  padding: 50px;
+  color: #10283e;
+}
+
+@media (max-width: 900px) {
+  .evaluation-page-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 25px 20px;
+  }
+}
