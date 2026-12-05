@@ -1,0 +1,798 @@
+
+/* =========================================
+   01. CONFIGURACION GENERAL
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #10283e;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.landing {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #10283e;
+  color: white;
+
+  --primary: #10283e;
+  --accent: #45d5e8;
+  --text-light: #b8cad8;
+  --border: rgba(255, 255, 255, 0.15);
+}
+
+
+
+
+
+/* =========================================
+   03. HERO PRINCIPAL
+========================================= */
+
+.hero {
+  position: relative;
+
+  width: 100%;
+  min-height: 810px;
+  height: calc(100svh - 90px);
+
+  max-height: 1000px;
+
+  overflow: hidden;
+  background: var(--primary);
+}
+
+
+/* =========================================
+   04. CONTENIDO IZQUIERDO
+========================================= */
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+
+  width: 61%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 65px 0 75px 7%;
+
+  color: white;
+}
+
+.hero-intro {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-label {
+  display: block;
+
+  color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  white-space: nowrap;
+  font-size: clamp(3rem, 5vw, 5rem);
+  margin: 20px 0;
+}
+
+.hero-title strong {
+  color: #45d5e8;
+  font-weight: 800;
+}
+
+.hero-description {
+  max-width: 460px;
+
+  color: var(--text-light);
+
+  font-size: 16px;
+  line-height: 1.8;
+
+  margin-bottom: 30px;
+}
+
+
+/* =========================================
+   05. BOTONES
+========================================= */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 55px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  min-height: 54px;
+
+  padding: 0 24px;
+
+  border-radius: 6px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #10283e;
+}
+
+.btn-primary:hover {
+  background: #70e4f0;
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+
+/* =========================================
+   06. SERVICIOS DENTRO DEL HERO
+========================================= */
+
+.hero-services {
+  position: relative;
+  z-index: 6;
+
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  margin-top: 5px;
+}
+
+.service-item {
+  position: relative;
+
+  min-width: 0;
+  min-height: 150px;
+
+  padding: 0 20px;
+
+  border-right: 1px solid var(--border);
+
+  transition: transform 0.3s ease;
+}
+
+.service-item:first-child {
+  padding-left: 0;
+}
+
+.service-item:last-child {
+  border-right: none;
+}
+
+.service-item:hover {
+  transform: translateY(-5px);
+}
+
+.service-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 16px;
+}
+
+.service-icon {
+  color: var(--accent);
+  font-size: 29px;
+}
+
+.service-number {
+  color: #668398;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.service-item h3 {
+  font-size: 14px;
+  line-height: 1.4;
+
+  margin-bottom: 10px;
+}
+
+.service-item p {
+  max-width: 190px;
+
+  color: #a9bdcd;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.service-arrow {
+  display: block;
+
+  color: var(--accent);
+
+  font-size: 19px;
+
+  margin-top: 13px;
+
+  transition: transform 0.3s ease;
+}
+
+.service-item:hover .service-arrow {
+  transform: translate(4px, -4px);
+}
+
+
+/* =========================================
+   07. IMAGEN POLIGONAL
+========================================= */
+
+.hero-visual {
+  position: absolute;
+  top: 9%;
+  right: 2.5%;
+
+  width: 47%;
+  height: 75%;
+
+  z-index: 1;
+}
+
+.image-polygon {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  background: #183b55;
+
+  clip-path: polygon(
+    29% 0,
+    100% 0,
+    100% 52%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.hero-image {
+  object-fit: cover;
+  object-position: left;
+
+  transition: transform 0.8s ease;
+}
+
+.hero-visual:hover .hero-image {
+  transform: scale(1.04);
+}
+
+
+/* OSCURECIMIENTO */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  background: linear-gradient(
+    135deg,
+    rgba(16, 40, 62, 0.05),
+    rgba(16, 40, 62, 0.3)
+  );
+}
+
+
+/* CONTORNO TURQUESA */
+
+.polygon-outline {
+  position: absolute;
+
+  inset: -12px -15px 12px 15px;
+
+  z-index: 3;
+
+  border: 1px solid rgba(69, 213, 232, 0.55);
+
+  clip-path: polygon(
+    29% 0,
+    100% 0,
+    100% 92%,
+    88% 100%,
+    0 100%
+  );
+
+  pointer-events: none;
+}
+
+
+/* TEXTO SOBRE LA IMAGEN */
+
+.visual-caption {
+  position: absolute;
+
+  right: 5%;
+  bottom: 6%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  z-index: 4;
+
+  color: white;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.caption-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+}
+
+
+/* =========================================
+   08. INDICADOR HERO
+========================================= */
+
+.hero-index {
+  position: absolute;
+
+  bottom: 25px;
+  left: 6%;
+
+  color: #718da1;
+
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  z-index: 5;
+}
+
+
+/* =========================================
+   09. SECCION SOBRE CCD
+========================================= */
+
+.about {
+  position: relative;
+
+  min-height: 440px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 90px 8%;
+
+  overflow: hidden;
+
+  background: #f3f7fa;
+  color: #10283e;
+}
+
+.about-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 650px;
+}
+
+.section-label {
+  display: block;
+
+  color: #078b9d;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  margin-bottom: 20px;
+}
+
+.about-content h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.15;
+
+  margin-bottom: 22px;
+}
+
+.about-content h2 span {
+  color: #079db0;
+}
+
+.about-content p {
+  max-width: 550px;
+
+  color: #607487;
+
+  font-size: 16px;
+  line-height: 1.8;
+
+  margin-bottom: 28px;
+}
+
+.about .btn-primary {
+  background: #10283e;
+  color: white;
+}
+
+.about .btn-primary:hover {
+  background: #087f91;
+}
+
+.about-decoration {
+  position: absolute;
+
+  right: 10%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+
+  color: rgba(16, 40, 62, 0.07);
+
+  font-size: 65px;
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+.footer {
+  min-height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 25px 6%;
+
+  background: #0b2033;
+
+  color: #a9bdcd;
+}
+
+.footer p,
+.footer > span {
+  font-size: 12px;
+}
+.hero-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 55px;
+  position: relative;
+  z-index: 5;
+  gap: 0;
+}
+
+.service-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  min-height: 175px;
+
+  /* Overlay sutil */
+  background: rgba(5, 35, 57, 0.30);
+
+  border-right: 1px solid rgba(69, 213, 232, 0.18);
+
+  color: white;
+  text-decoration: none;
+
+  transition: background 0.3s ease,
+              transform 0.3s ease;
+}
+
+/* Hover ligero */
+.service-item:hover {
+  background: rgba(69, 213, 232, 0.09);
+  transform: translateY(-3px);
+}
+
+.service-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.service-icon {
+  font-size: 25px;
+  color: #45d5e8;
+}
+
+.service-number {
+  font-size: 11px;
+  color: #91aabd;
+  letter-spacing: 2px;
+}
+
+.service-item h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0 0 9px;
+  color: #fff;
+}
+
+.service-item p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c4d3df;
+  margin: 0;
+  max-width: 210px;
+}
+
+.service-arrow {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #45d5e8;
+  font-size: 22px;
+  transition: transform 0.3s ease;
+}
+
+.service-item:hover .service-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* =========================================
+   11. RESPONSIVE TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .navbar {
+    padding: 0 4%;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero-content {
+    width: 65%;
+    padding-left: 5%;
+  }
+
+  .hero-content h1 {
+    font-size: 70px;
+  }
+
+  .hero-visual {
+    right: 0;
+    width: 46%;
+    opacity: 0.85;
+  }
+
+  .hero-services {
+    width: 100%;
+  }
+
+  .service-item {
+    padding: 0 12px;
+  }
+
+  .service-item h3 {
+    font-size: 12px;
+  }
+
+  .service-item p {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   12. RESPONSIVE MOVILES
+========================================= */
+
+@media (max-width: 760px) {
+
+  .navbar {
+    height: 75px;
+    padding: 0 22px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand-symbol {
+    font-size: 34px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-login {
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: initial;
+    max-height: none;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-bottom: 45px;
+  }
+
+  .hero-content {
+    width: 100%;
+    height: auto;
+
+    padding: 90px 25px 35px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 8vw, 3.5rem);
+    gap: 10px;
+  }
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+
+  .hero-services {
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    margin-top: 35px;
+  }
+
+  .service-item {
+    min-height: auto;
+
+    padding: 0 0 20px;
+
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .service-item:last-child {
+    border-bottom: none;
+  }
+
+  .service-item h3 {
+    font-size: 15px;
+  }
+
+  .service-item p {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .hero-visual {
+    position: relative;
+
+    top: auto;
+    right: auto;
+
+    width: 100%;
+    height: 350px;
+
+    margin: 15px 0 20px;
+
+    opacity: 1;
+  }
+
+  .hero-index {
+    display: none;
+  }
+
+  .about {
+    min-height: 400px;
+    padding: 70px 25px;
+  }
+
+  .about-content h2 {
+    font-size: 34px;
+  }
+
+  .about-decoration {
+    display: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 30px 25px;
+  }
+}
+
+
+/* =========================================
+   13. PANTALLAS MUY PEQUEÑAS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .hero-content h1 {
+    font-size: 55px;
+  }
+
+  .hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons a {
+    width: 100%;
+  }
+
+}

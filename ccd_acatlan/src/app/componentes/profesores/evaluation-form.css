@@ -1,0 +1,149 @@
+
+.evaluation-form {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e8edf1;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(16, 40, 62, 0.04);
+  box-sizing: border-box;
+}
+
+.evaluation-form-header {
+  margin-bottom: 28px;
+}
+
+.evaluation-form-header span {
+  color: #159caf;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.evaluation-form-header h2 {
+  margin: 8px 0;
+  color: #10283e;
+  font-size: 25px;
+}
+
+.evaluation-form-header p {
+  margin: 0;
+  color: #85899b;
+  font-size: 13px;
+}
+
+.evaluation-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.evaluation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.evaluation-field label {
+  color: #10283e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.evaluation-field input,
+.evaluation-field select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #e1e8ed;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #454960;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.evaluation-field input:focus,
+.evaluation-field select:focus {
+  border-color: #45d5e8;
+  box-shadow: 0 0 0 3px rgba(69, 213, 232, 0.13);
+}
+
+.evaluation-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #edf0f3;
+}
+
+.evaluation-form-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #10283e;
+  color: #eaf5fa;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.evaluation-form-footer button:hover:not(:disabled) {
+  background: #1b405d;
+}
+
+.evaluation-form-footer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.evaluation-message {
+  padding: 12px;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.evaluation-message.error {
+  color: #a33b3b;
+  background: #fff0f0;
+}
+
+.evaluation-message.success {
+  color: #147f65;
+  background: #e9f8f1;
+}
+
+.evaluation-spinner {
+  animation: evaluation-spin 1s linear infinite;
+}
+
+@keyframes evaluation-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .evaluation-form {
+    padding: 20px;
+  }
+
+  .evaluation-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-form-footer button {
+    width: 100%;
+  }
+}

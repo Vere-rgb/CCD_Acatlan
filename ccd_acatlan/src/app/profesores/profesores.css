@@ -1,0 +1,657 @@
+
+/* =========================================
+   LAYOUT GENERAL
+========================================= */
+
+.professors-layout {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  background: #f6f7fb;
+}
+
+.professors-main {
+  width: calc(100% - 265px);
+  min-width: 0;
+  margin-left: 265px;
+  padding: 38px 42px;
+  box-sizing: border-box;
+  color: #20243a;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.professors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.professors-breadcrumb {
+  display: block;
+  color: #9296a8;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.professors-header h1 {
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 0;
+  color: #10283e;
+}
+
+.professors-header p {
+  color: #85899b;
+  font-size: 14px;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.professors-menu-button {
+  display: none;
+  border: none;
+  background: white;
+  color: #10283e;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.professors-menu-button span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  background: #10283e;
+  margin: 4px 0;
+}
+
+/* =========================================
+   INTRO
+========================================= */
+
+.professors-intro {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 27px 30px;
+  border-radius: 18px;
+  color: #eaf5fa;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(69, 213, 232, 0.2),
+      transparent 35%
+    ),
+    linear-gradient(115deg, #10283e, #1b405d);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.professors-intro-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: rgba(69, 213, 232, 0.14);
+  color: #45d5e8;
+}
+
+.professors-intro span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #45d5e8;
+}
+
+.professors-intro h2 {
+  font-size: 21px;
+  margin: 7px 0;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.professors-intro p {
+  color: #c4d8e4;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.professors-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 37px;
+}
+
+.professor-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #e8edf1;
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 4px 14px rgba(16, 40, 62, 0.025);
+}
+
+.summary-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-icon.purple,
+.summary-icon.blue,
+.summary-icon.green {
+  color: #159caf;
+  background: #e5f8fb;
+}
+
+.professor-summary-card span {
+  display: block;
+  color: #8b8fa1;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.professor-summary-card strong {
+  display: block;
+  color: #10283e;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+/* =========================================
+   CATALOG
+========================================= */
+
+.professors-catalog {
+  width: 100%;
+  min-width: 0;
+}
+
+.catalog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.catalog-heading h2 {
+  color: #10283e;
+  font-size: 20px;
+  margin: 0 0 6px;
+  font-weight: 750;
+}
+
+.catalog-heading p {
+  color: #9296a7;
+  font-size: 13px;
+  margin: 0;
+}
+
+.catalog-count {
+  color: #147f91;
+  background: #e5f8fb;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.professor-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1.5fr)
+    minmax(180px, 1fr)
+    minmax(180px, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.professor-search,
+.professor-filter-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  background: white;
+  border: 1px solid #e8edf1;
+  border-radius: 11px;
+  color: #85899c;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.professor-search:focus-within,
+.professor-filter-control:focus-within {
+  border-color: #45d5e8;
+  box-shadow: 0 0 0 3px rgba(69, 213, 232, 0.13);
+}
+
+.professor-search input,
+.professor-filter-control select {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: #454960;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.professor-search input::placeholder {
+  color: #a3a6b5;
+}
+
+.professor-filter-control select {
+  cursor: pointer;
+}
+
+/* =========================================
+   DEMO NOTICE
+========================================= */
+
+.professors-demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  margin-bottom: 19px;
+  border-radius: 10px;
+  color: #147f91;
+  background: #e5f8fb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PROFESSOR GRID
+========================================= */
+
+.professors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+/* =========================================
+   PROFESSOR CARD
+========================================= */
+
+.professor-card {
+  min-width: 0;
+  padding: 21px;
+  background: white;
+  border: 1px solid #e8edf1;
+  border-radius: 16px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.professor-card:hover {
+  transform: translateY(-3px);
+  border-color: #bceaf0;
+  box-shadow: 0 12px 30px rgba(16, 40, 62, 0.07);
+}
+
+.professor-card-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+
+.professor-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: #159caf;
+  background: #e5f8fb;
+}
+
+.professor-card-title {
+  min-width: 0;
+}
+
+.professor-card-title h3 {
+  margin: 0 0 6px;
+  color: #10283e;
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.professor-card-title span {
+  color: #319b75;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.professor-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 17px;
+}
+
+.professor-subjects span {
+  padding: 6px 9px;
+  border-radius: 7px;
+  color: #147f91;
+  background: #e5f8fb;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.professor-evaluation-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid #edf0f3;
+  border-bottom: 1px solid #edf0f3;
+  margin-bottom: 13px;
+}
+
+.professor-evaluation-count span {
+  color: #898da0;
+  font-size: 11px;
+}
+
+.professor-evaluation-count strong {
+  color: #10283e;
+  font-size: 14px;
+}
+
+.professor-insufficient-data {
+  padding: 9px 11px;
+  margin-bottom: 13px;
+  border-radius: 8px;
+  color: #946b2b;
+  background: #fff7e8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   METRICS
+========================================= */
+
+.professor-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.metric-icon {
+  width: 33px;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  color: #159caf;
+  background: #e5f8fb;
+}
+
+.metric-information {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.metric-label {
+  color: #9295a5;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.metric-value {
+  color: #10283e;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.professor-metrics.compact {
+  gap: 14px 9px;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.professor-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #edf0f3;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+
+.professor-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #147f91;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.professor-card-footer a:hover {
+  gap: 11px;
+  color: #10283e;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.professors-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 20px;
+  border: 1px dashed #d5e4e9;
+  border-radius: 15px;
+  background: white;
+  text-align: center;
+  color: #8b8fa2;
+}
+
+.professors-empty h3 {
+  color: #10283e;
+  font-size: 16px;
+  margin: 14px 0 5px;
+}
+
+.professors-empty p {
+  font-size: 12px;
+  margin: 0 0 17px;
+}
+
+.professors-empty button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #10283e;
+  color: white;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.professors-empty button:hover {
+  background: #1b405d;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .professors-main {
+    padding: 30px 25px;
+  }
+
+  .professors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .professor-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .professor-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .professors-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 25px 20px;
+  }
+
+  .professors-menu-button {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .professors-main {
+    padding: 22px 15px;
+  }
+
+  .professors-header h1 {
+    font-size: 25px;
+  }
+
+  .professors-header p {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .professors-intro {
+    align-items: flex-start;
+    padding: 20px;
+    gap: 13px;
+  }
+
+  .professors-intro-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+  }
+
+  .professors-intro h2 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .professors-intro p {
+    font-size: 11px;
+  }
+
+  .professors-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 29px;
+  }
+
+  .professor-summary-card {
+    padding: 14px;
+  }
+
+  .professor-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .professor-search {
+    grid-column: auto;
+  }
+
+  .catalog-heading {
+    align-items: flex-start;
+  }
+
+  .catalog-heading h2 {
+    font-size: 18px;
+  }
+
+  .catalog-heading p {
+    font-size: 11px;
+  }
+
+  .catalog-count {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .professor-card {
+    padding: 17px;
+  }
+
+  .professor-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric-label {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .professor-metrics {
+    grid-template-columns: 1fr;
+  }
+}

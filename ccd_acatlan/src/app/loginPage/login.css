@@ -1,0 +1,858 @@
+
+/* =========================================
+   CONFIGURACION GENERAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: #f5f8fc;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   PANEL IZQUIERDO
+========================================= */
+
+.login-visual {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: white;
+  background: #10283e;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    86% 100%,
+    0 100%
+  );
+  z-index: 2;
+}
+
+/* Imagen */
+
+.visual-background {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Filtro */
+
+.visual-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 34, 55, 0.48) 0%,
+      rgba(9, 34, 55, 0.28) 48%,
+      rgba(9, 34, 55, 0.04) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 29, 48, 0.55) 0%,
+      rgba(8, 29, 48, 0.12) 48%,
+      transparent 75%
+    );
+}
+
+/* Decoracion */
+
+.visual-decoration {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgba(69, 213, 232, 0.32);
+  pointer-events: none;
+}
+
+.decoration-one {
+  width: 75%;
+  height: 75%;
+  top: 8%;
+  left: 10%;
+  transform: skewX(-12deg);
+}
+
+.decoration-two {
+  width: 35%;
+  height: 55%;
+  bottom: -20%;
+  left: -12%;
+  transform: rotate(35deg);
+  border-color: rgba(69, 213, 232, 0.16);
+}
+
+/* Logo */
+
+.visual-brand {
+  position: absolute;
+  top: 45px;
+  left: 65px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.visual-brand img {
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Contenido institucional */
+
+.visual-content {
+  position: absolute;
+  z-index: 3;
+  left: 12%;
+  bottom: 19%;
+  max-width: 470px;
+}
+
+.visual-label {
+  display: inline-block;
+  color: #45d5e8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 25px;
+}
+
+.visual-content h2 {
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 22px;
+}
+
+.visual-content h2 span {
+  display: block;
+  color: #45d5e8;
+}
+
+.visual-content p {
+  color: #d0dfeb;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 390px;
+}
+
+/* Mensaje */
+
+.visual-message {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 35px;
+  color: #b7c9d8;
+  font-size: 12px;
+}
+
+.message-line {
+  width: 35px;
+  height: 2px;
+  background: #45d5e8;
+}
+
+/* Footer */
+
+.visual-footer {
+  position: absolute;
+  z-index: 3;
+  bottom: 55px;
+  left: 12%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #dce9f1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.visual-footer svg {
+  color: #45d5e8;
+}
+
+.visual-index {
+  position: absolute;
+  z-index: 3;
+  bottom: 55px;
+  right: 12%;
+
+  color: #91aabd;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   PANEL DERECHO
+========================================= */
+
+.login-form-section {
+  position: relative;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px 8% 75px 5%;
+  background: #f7f9fc;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Logo formulario */
+
+.login-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.login-brand img {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Encabezado */
+
+.login-heading {
+  margin-bottom: 32px;
+}
+
+.login-eyebrow {
+  display: block;
+  color: #07899c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.login-heading h1 {
+  color: #10283e;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.login-heading p {
+  color: #748394;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  color: #263b50;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 17px;
+
+  background: white;
+  border: 1px solid #dce4ec;
+  border-radius: 9px;
+
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #159aad;
+  box-shadow: 0 0 0 3px rgba(69, 213, 232, 0.12);
+}
+
+.input-icon {
+  flex-shrink: 0;
+  color: #718497;
+  stroke-width: 1.8;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  color: #10283e;
+  background: transparent;
+  font-size: 14px;
+}
+
+.input-wrapper input::placeholder {
+  color: #a0acb9;
+}
+
+/* ContraseÃ±a */
+
+.password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  padding: 5px;
+
+  border: none;
+  background: transparent;
+
+  color: #718497;
+  cursor: pointer;
+
+  transition: color 0.2s;
+}
+
+.password-toggle:hover {
+  color: #07899c;
+}
+
+/* =========================================
+   OPCIONES
+========================================= */
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #506276;
+  cursor: pointer;
+}
+
+.remember-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: #07899c;
+  cursor: pointer;
+}
+
+.recovery-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: #087b91;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.recovery-link:hover {
+  text-decoration: underline;
+}
+
+/* Mensajes */
+
+.login-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px;
+  border-radius: 7px;
+
+  background: #fff5ed;
+  color: #a85d25;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   BOTON PRINCIPAL
+========================================= */
+
+.login-submit {
+  width: 100%;
+  height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: white;
+
+  background: linear-gradient(
+    100deg,
+    #07566b,
+    #087f91
+  );
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.login-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(7, 86, 107, 0.2);
+}
+
+.login-submit svg {
+  transition: transform 0.2s;
+}
+
+.login-submit:hover svg {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   SEPARADOR
+========================================= */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 27px 0;
+}
+
+.login-divider span {
+  flex: 1;
+  height: 1px;
+  background: #dce4ec;
+}
+
+.login-divider p {
+  color: #82909e;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* =========================================
+   GOOGLE
+========================================= */
+
+.google-login {
+  width: 100%;
+  height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  background: white;
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+
+  color: #263b50;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.google-login:hover {
+  background: #f0f7fa;
+  border-color: #9dbdc8;
+}
+
+.google-login img {
+  object-fit: contain;
+}
+
+/* =========================================
+   PIE
+========================================= */
+
+.login-bottom {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.login-bottom p {
+  color: #8996a4;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.login-bottom span {
+  color: #087b91;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-copyright {
+  position: absolute;
+  bottom: 25px;
+  right: 8%;
+
+  color: #9ba8b5;
+  font-size: 10px;
+}
+
+.mobile-back {
+  display: none;
+}
+
+/* =========================================
+   MODALES
+========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(7, 25, 41, 0.58);
+  backdrop-filter: blur(5px);
+}
+
+.login-modal {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+
+  padding: 40px 35px;
+
+  background: #ffffff;
+  border-radius: 16px;
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+
+  animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1f5f8;
+  color: #627386;
+
+  cursor: pointer;
+}
+
+.modal-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  border-radius: 14px;
+
+  color: #087b91;
+  background: #e6f7fa;
+}
+
+.google-modal-icon {
+  background: #f2f5f8;
+}
+
+.success-icon {
+  color: #168c68;
+  background: #e7f7ef;
+}
+
+.login-modal h2 {
+  margin: 0 0 12px;
+  color: #10283e;
+  font-size: 23px;
+}
+
+.login-modal p {
+  color: #748394;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+/* Formulario de recuperacion */
+
+.recovery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recovery-form input {
+  width: 100%;
+  height: 49px;
+
+  padding: 0 14px;
+
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+
+  outline: none;
+  font-size: 13px;
+  color: #10283e;
+}
+
+.recovery-form input:focus {
+  border-color: #159aad;
+}
+
+/* Boton modal */
+
+.modal-primary {
+  width: 100%;
+  min-height: 49px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #087b91;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-primary:hover {
+  background: #07566b;
+}
+
+.simulation-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 22px;
+
+  color: #168c68;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .login-page {
+    grid-template-columns: 42% 58%;
+  }
+
+  .visual-brand {
+    left: 35px;
+  }
+
+  .visual-content {
+    left: 10%;
+    right: 15%;
+  }
+
+  .visual-content h2 {
+    font-size: 2.3rem;
+  }
+
+  .login-form-section {
+    padding-left: 4%;
+    padding-right: 7%;
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .login-page {
+    grid-template-columns: 38% 62%;
+  }
+
+  .visual-content h2 {
+    font-size: 1.9rem;
+  }
+
+  .visual-content p {
+    font-size: 13px;
+  }
+
+  .visual-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .visual-message {
+    display: none;
+  }
+
+  .login-container {
+    max-width: 410px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .login-page {
+    display: block;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .login-form-section {
+    min-height: 100vh;
+    padding: 35px 25px 75px;
+  }
+
+  .login-container {
+    max-width: 430px;
+  }
+
+  .mobile-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    position: absolute;
+    top: 22px;
+    left: 24px;
+
+    color: #087b91;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .login-brand {
+    margin-top: 40px;
+    margin-bottom: 35px;
+  }
+
+  .login-heading h1 {
+    font-size: 29px;
+  }
+
+  .login-copyright {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .login-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .login-modal {
+    padding: 35px 23px;
+  }
+
+}
+
+
+/* Logotipo de Google en SVG local, sin depender de un servidor externo */
+.google-mark {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+
+.google-modal-icon .google-mark {
+  width: 30px;
+  height: 30px;
+}

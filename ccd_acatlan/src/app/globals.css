@@ -1,0 +1,10 @@
+ :root {
+  --action-button-background: #3a98f0;
+  --action-button-hover-background: #70bff0;
+  --action-button-foreground: #10283e;
+}
+
+body{
+  margin:0;
+
+}

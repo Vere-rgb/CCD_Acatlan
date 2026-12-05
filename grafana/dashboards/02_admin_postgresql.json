@@ -1,0 +1,184 @@
+{
+    "uid": "ccd-admin-postgresql",
+    "title": "CCD Acatlán - Administración y Salud de PostgreSQL",
+    "tags": [
+        "ccd-acatlan",
+        "admin",
+        "postgresql",
+        "dba"
+    ],
+    "timezone": "America/Mexico_City",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "15s",
+    "time": {
+        "from": "now-6h",
+        "to": "now"
+    },
+    "panels": [
+        {
+            "id": 1,
+            "type": "stat",
+            "title": "1. Saturación del Pool de Conexiones",
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "w": 14,
+                "h": 6
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    COUNT(*) AS conexiones_totales,\n    COUNT(*) FILTER (WHERE state = 'active') AS activas,\n    COUNT(*) FILTER (WHERE state = 'idle') AS en_espera_pool,\n    COUNT(*) FILTER (WHERE state = 'idle in transaction') AS transacciones_abiertas,\n    (SELECT setting::int FROM pg_settings WHERE name = 'max_connections') AS limite_maximo,\n    ROUND(\n        COUNT(*) * 100.0 / (SELECT setting::int FROM pg_settings WHERE name = 'max_connections'),\n        2\n    ) AS pct_saturacion\nFROM pg_stat_activity\nWHERE datname = current_database();"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "type": "gauge",
+            "title": "2. Cache Hit Ratio (RAM vs Disco)",
+            "gridPos": {
+                "x": 14,
+                "y": 0,
+                "w": 10,
+                "h": 6
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "percent",
+                    "min": 0,
+                    "max": 100,
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "yellow",
+                                "value": 90
+                            },
+                            {
+                                "color": "green",
+                                "value": 98
+                            }
+                        ]
+                    }
+                }
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    ROUND(\n        blks_hit * 100.0 / NULLIF(blks_hit + blks_read, 0),\n        2\n    ) AS cache_hit_ratio_pct\nFROM pg_stat_database\nWHERE datname = current_database();"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "type": "table",
+            "title": "3. Espacio en Disco por Tabla (Datos, Índices y % BD)",
+            "gridPos": {
+                "x": 0,
+                "y": 6,
+                "w": 12,
+                "h": 9
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    relname AS tabla,\n    pg_size_pretty(pg_table_size(relid)) AS tamano_datos,\n    pg_size_pretty(pg_indexes_size(relid)) AS tamano_indices,\n    pg_size_pretty(pg_total_relation_size(relid)) AS tamano_total,\n    ROUND(\n        pg_total_relation_size(relid) * 100.0 / NULLIF(SUM(pg_total_relation_size(relid)) OVER (), 0),\n        2\n    ) AS porcentaje_bd,\n    n_live_tup AS filas_estimadas,\n    n_dead_tup AS filas_muertas\nFROM pg_stat_user_tables\nORDER BY pg_total_relation_size(relid) DESC;"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "type": "table",
+            "title": "4. Eficiencia de Índices B-Tree vs. Escaneos Secuenciales",
+            "gridPos": {
+                "x": 12,
+                "y": 6,
+                "w": 12,
+                "h": 9
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    relname AS tabla,\n    seq_scan AS escaneos_secuenciales,\n    idx_scan AS escaneos_por_indice,\n    n_live_tup AS filas_actuales,\n    ROUND(\n        idx_scan * 100.0 / NULLIF(seq_scan + idx_scan, 0),\n        2\n    ) AS pct_uso_indices\nFROM pg_stat_user_tables\nWHERE (seq_scan + idx_scan) > 0\nORDER BY seq_scan DESC;"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "type": "table",
+            "title": "5. Top 10 Consultas Más Lentas (pg_stat_statements)",
+            "gridPos": {
+                "x": 0,
+                "y": 15,
+                "w": 24,
+                "h": 9
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    LEFT(query, 120) AS consulta_sql,\n    calls AS ejecuciones,\n    ROUND(mean_exec_time::numeric, 2) AS tiempo_promedio_ms,\n    ROUND(max_exec_time::numeric, 2) AS tiempo_maximo_ms,\n    rows AS filas_devueltas\nFROM pg_stat_statements\nWHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database())\n  AND query NOT ILIKE '%pg_stat%'\nORDER BY mean_exec_time DESC\nLIMIT 10;"
+                }
+            ]
+        }
+    ]
+}
