@@ -1,6 +1,4 @@
-
 \documentclass[11pt,oneside,a4paper]{report}
-
 
 % =========================================================
 % CONFIGURACIÓN GENERAL
@@ -29,8 +27,6 @@
 \usepackage{caption}
 \usepackage{csquotes}
 \usepackage{hyperref}
-\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
-\addbibresource{referencias.bib}
 
 % =========================================================
 % IDENTIDAD VISUAL ENTERPRISE
@@ -213,22 +209,22 @@ busqueda con poda temprana (Backtracking + Heuristica de Puntuacion). En una pri
 \textbf{Catalogo de Filtros y Preferencias del Estudiante:}
 El generador permite configurar restricciones estrictas y criterios de priorizacion:
 \\
-\textbf{Priorizacion y exclusion de profesores:} Seleccion de docentes preferidos (que suman peso positivo en el puntaje del horario) o bloqueo explıcito de profesores con los que el alumno no desea cursar, apoyandose en las 5 metricas docentes.
+\textbf{Priorizacion y exclusion de profesores:} Seleccion de docentes preferidos (que suman peso positivo en el puntaje del horario) o bloqueo explicito de profesores con los que el alumno no desea cursar, apoyandose en las 5 metricas docentes.
 \\
-\textbf{Priorizacion de materias crıticas:} Marcado de asignaturas recursadas o con seriacion bloqueante para garantizar que se incluyan obligatoriamente en todas las propuestas generadas.
+\textbf{Priorizacion de materias criticas:} Marcado de asignaturas recursadas o con seriacion bloqueante para garantizar que se incluyan obligatoriamente en todas las propuestas generadas.
 \\
-\textbf{Ventana horaria de estancia en la FES:} Definicion de una hora mınima de entrada y una hora maxima de salida permitida en la Facultad (por ejemplo, franja matutina, vespertina o un rango personalizado adaptado a traslados o trabajo).
+\textbf{Ventana horaria de estancia en la FES:} Definicion de una hora minima de entrada y una hora maxima de salida permitida en la Facultad (por ejemplo, franja matutina, vespertina o un rango personalizado adaptado a traslados o trabajo).
 \\
-\textbf{Gestion de bloques libres y control de horas muertas:} Configuracion para penalizar o eliminar los huecos entre clases, o bien para reservar bloques libres especıficos en dıas
+\textbf{Gestion de bloques libres y control de horas muertas:} Configuracion para penalizar o eliminar los huecos entre clases, o bien para reservar bloques libres especificos en dias
 determinados (destinados a comida, servicio social o actividades extracurriculares).
 \\
-\textbf{Dıas libres deseados:} Seleccion de uno o varios dıas de la semana completamente libres de carga academica para reducir costos y tiempos de traslado a la FES.
+\textbf{Dias libres deseados:} Seleccion de uno o varios dias de la semana completamente libres de carga academica para reducir costos y tiempos de traslado a la FES.
 \\
 \textbf{Modalidad de horario corrido (compacto):} Restriccion que agrupa las sesiones de cada
-dıa de forma continua, minimizando el tiempo de permanencia total en el plantel.
+dia de forma continua, minimizando el tiempo de permanencia total en el plantel.
 \\
 \textbf{Gestion de horarios favoritos y planes de respaldo: }Posibilidad de guardar, comparar y
-fijar multiples horarios en una lista de favoritos (recomendando un mınimo de tres alternativas
+fijar multiples horarios en una lista de favoritos (recomendando un minimo de tres alternativas
 jerarquizadas) para reaccionar de inmediato si un grupo se cierra durante la inscripcion.
   \item \textbf{Estadísticas de profesores:} La eleccion de profesores deja de basarse en rumores al estructurarse en cinco metricas cuantificables derivadas de las evaluaciones estudiantiles:
 \\
@@ -238,9 +234,9 @@ jerarquizadas) para reaccionar de inmediato si un grupo se cierra durante la ins
 \\
 \textbf{Carga de trabajo (promedio de tareas):} Cantidad promedio de tareas, practicas o entregables asignados a lo largo del curso.
 \\
-\textbf{Trato cordial y empatıa: }
+\textbf{Trato cordial y empatia: }
  Porcentaje de estudiantes que reportan un ambiente de respeto,
-apertura y empatıa por parte del docente.
+apertura y empatia por parte del docente.
 \\
 \textbf{Dominio de los temas:} Porcentaje de estudiantes que reconocen claridad conceptual y
 dominio tecnico de la asignatura.
@@ -255,9 +251,8 @@ de horarios, trayectorias academicas y evaluaciones docentes. Un pipeline distri
 \\
 \textbf{Escenario 2 (Operacion autonoma sin acceso institucional):} Un modulo de extraccion automatizada con Python y Selenium recolecta de forma programada y asıncrona la oferta publica de horarios y grupos. Posteriormente, un flujo ETL normaliza la informacion antes de
 insertarla en la base de datos. Para alimentar las metricas docentes y el historial academico, se habilita un modulo interno de encuestas autenticado mediante correo institucional (limitado
-a una evaluacion por alumno y grupo cursado).
- la carga inicial de reseñas creadas por usuarios.
-\end{itemize}
+a una evaluacion por alumno y grupo cursado). También contempla la carga inicial de reseñas
+creadas por usuarios.
 
 
 % =========================================================
@@ -737,7 +732,7 @@ A nivel de motor de base de datos, PostgreSQL aplica el \textbf{principio de mí
 % ---------------------------------------------------------
 \section{Optimización de base de datos y manejo de concurrencia}
 % ---------------------------------------------------------
-Dado que la demanda de \textbf{CCD Acatlán} es altamente estacional —baja durante el semestre y con ráfagas intensas en las semanas de inscripción—, el rendimiento se asegura combinando tres mecanismos:
+Dado que la demanda de \textbf{CCD Acatlán} es altamente estacional ---baja durante el semestre y con ráfagas intensas en las semanas de inscripción---, el rendimiento se asegura combinando tres mecanismos:
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
   \item \textbf{Indexación estratégica:} Se definen índices compuestos tipo \textit{B-Tree} alineados a las cláusulas \texttt{WHERE} y \texttt{JOIN} más frecuentes del motor de horarios y consultas docentes, complementados con índices parciales sobre grupos activos para reducir el tamaño del índice en memoria.
@@ -758,7 +753,7 @@ Se adopta una \textbf{política híbrida de respaldos diferenciales}:
   \item \textbf{Respaldos diferenciales diarios:} Activados durante las semanas críticas de inscripción, periodo de mayor volumen de escritura por registro de encuestas y guardado de horarios favoritos.
 \end{itemize}
 
-\textbf{Justificación técnica (RPO/RTO):} Frente a un esquema incremental —que exige reconstruir una cadena larga de archivos y eleva el riesgo de fallo durante una emergencia—, el esquema diferencial permite restaurar la base de datos en \textbf{dos pasos} (último respaldo completo más el diferencial más reciente), minimizando el Tiempo Objetivo de Recuperación (RTO) y el Punto Objetivo de Recuperación (RPO). Antes de cada periodo semestral, el DBA ejecuta pruebas de restauración en un contenedor aislado para verificar la integridad de los respaldos.
+\textbf{Justificación técnica (RPO/RTO):} Frente a un esquema incremental ---que exige reconstruir una cadena larga de archivos y eleva el riesgo de fallo durante una emergencia---, el esquema diferencial permite restaurar la base de datos en \textbf{dos pasos} (último respaldo completo más el diferencial más reciente), minimizando el Tiempo Objetivo de Recuperación (RTO) y el Punto Objetivo de Recuperación (RPO). Antes de cada periodo semestral, el DBA ejecuta pruebas de restauración en un contenedor aislado para verificar la integridad de los respaldos.
 
 
 
@@ -798,6 +793,8 @@ Finalmente, el proyecto pone de manifiesto que el \textbf{rol del Administrador 
   \item \textbf{Seguridad y privacidad:} El aislamiento estricto mediante cinco roles (RBAC), el cifrado TLS~1.3 y la disociacion criptografica (\texttt{hash\_alumno\_materia}) protegen los datos del alumnado y previenen el \textit{review bombing}.
   \item \textbf{Rendimiento sostenible:} La combinación de indices compuestos y parciales, metricas docentes consolidadas y cache en memoria permite absorber los picos de concurrencia de las semanas de inscripción sin degradar el motor.
   \item \textbf{Continuidad y observabilidad:} La automatización de respaldos completos y diferenciales con \textbf{Databasus} (minimizando RPO y RTO) junto con el monitoreo de negocio e infraestructura en \textbf{Grafana} aseguran visibilidad total y capacidad de recuperación ante fallos.
+  
+  \textbf{Anexo de repositorio: https://github.com/Vere-rgb/CCD\_Acatlan }
 \end{itemize}
 
 
