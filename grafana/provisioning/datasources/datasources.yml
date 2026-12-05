@@ -1,17 +1,19 @@
-
 apiVersion: 1
 
 datasources:
   - name: Prometheus_Infra
+    uid: prometheus_infra
     type: prometheus
     access: proxy
     url: http://prometheus:9090
-    isDefault: true
+    
 
   - name: PostgreSQL_CCD_Acatlan
+    uid: postgres_ccd
     type: postgres
     url: postgres:5432
     user: ${WEB_DB_USER}
+    isDefault: true
     secureJsonData:
       password: ${WEB_DB_PASSWORD}
     jsonData:
