@@ -1,0 +1,176 @@
+{
+    "uid": "ccd-negocio-producto",
+    "title": "CCD Acatlán - Métricas de Negocio y Producto",
+    "tags": [
+        "ccd-acatlan",
+        "negocio",
+        "academico"
+    ],
+    "timezone": "America/Mexico_City",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "30s",
+    "time": {
+        "from": "now-7d",
+        "to": "now"
+    },
+    "panels": [
+        {
+            "id": 1,
+            "type": "timeseries",
+            "title": "1. Volumen de Horarios Favoritos Generados por Hora",
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "w": 16,
+                "h": 8
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "time_series",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    DATE_TRUNC('hour', hf.created_at) AS time,\n    COUNT(hf.id) AS horarios_generados,\n    COUNT(DISTINCT hf.usuario_id) AS alumnos_activos\nFROM horarios_favoritos hf\nJOIN semestres s ON s.id = hf.semestre_id\nWHERE s.es_actual = TRUE\nGROUP BY DATE_TRUNC('hour', hf.created_at)\nORDER BY time ASC;"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "type": "stat",
+            "title": "2. Adopción de Historial Académico",
+            "gridPos": {
+                "x": 16,
+                "y": 0,
+                "w": 8,
+                "h": 8
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "none",
+                    "color": {
+                        "mode": "thresholds"
+                    },
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "blue",
+                                "value": null
+                            }
+                        ]
+                    }
+                }
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "WITH resumen_alumnos AS (\n    SELECT\n        COUNT(DISTINCT u.id) AS total_estudiantes,\n        COUNT(DISTINCT ha.usuario_id) AS estudiantes_con_historial\n    FROM usuarios u\n    LEFT JOIN historial_academico ha ON ha.usuario_id = u.id\n    WHERE u.rol = 'estudiante' AND u.activo = TRUE\n)\nSELECT\n    total_estudiantes,\n    estudiantes_con_historial,\n    ROUND(\n        estudiantes_con_historial * 100.0 / NULLIF(total_estudiantes, 0),\n        2\n    ) AS pct_adopcion_historial\nFROM resumen_alumnos;"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "type": "barchart",
+            "title": "3. Frecuencia de Uso de Filtros (JSONB)",
+            "gridPos": {
+                "x": 0,
+                "y": 8,
+                "w": 12,
+                "h": 8
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    filtro.clave AS tipo_filtro,\n    COUNT(*) AS veces_utilizado,\n    ROUND(\n        COUNT(*) * 100.0 / NULLIF((SELECT COUNT(*) FROM horarios_favoritos), 0),\n        2\n    ) AS porcentaje_planes\nFROM horarios_favoritos hf\nCROSS JOIN LATERAL jsonb_object_keys(hf.filtros_aplicados) AS filtro(clave)\nWHERE hf.filtros_aplicados IS NOT NULL\nGROUP BY filtro.clave\nORDER BY veces_utilizado DESC;"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "type": "table",
+            "title": "4. Participación en Encuestas y Detección de Anomalías",
+            "gridPos": {
+                "x": 12,
+                "y": 8,
+                "w": 12,
+                "h": 8
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    s.clave AS semestre,\n    COUNT(ed.id) AS total_evaluaciones,\n    COUNT(ed.id) FILTER (WHERE ed.es_anomalia = FALSE) AS evaluaciones_validas,\n    COUNT(ed.id) FILTER (WHERE ed.es_anomalia = TRUE) AS anomalias_detectadas,\n    ROUND(\n        COUNT(ed.id) FILTER (WHERE ed.es_anomalia = TRUE) * 100.0 / NULLIF(COUNT(ed.id), 0),\n        2\n    ) AS pct_anomalias\nFROM evaluaciones_docentes ed\nJOIN semestres s ON s.id = ed.semestre_id\nGROUP BY s.clave\nORDER BY s.clave DESC;"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "type": "table",
+            "title": "5. Top 10 Materias y Profesores Más Agregados a Favoritos",
+            "gridPos": {
+                "x": 0,
+                "y": 16,
+                "w": 24,
+                "h": 9
+            },
+            "datasource": {
+                "type": "postgres",
+                "uid": "postgres_ccd"
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "datasource": {
+                        "type": "postgres",
+                        "uid": "postgres_ccd"
+                    },
+                    "editorMode": "code",
+                    "format": "table",
+                    "rawQuery": true,
+                    "rawSql": "SELECT\n    a.clave AS clave_asignatura,\n    a.nombre AS asignatura,\n    p.nombre_completo AS profesor,\n    COUNT(hfm.id) AS total_selecciones,\n    SUM(CASE WHEN hfm.es_prioritaria THEN 1 ELSE 0 END) AS marcado_como_prioritaria\nFROM horario_favorito_materias hfm\nJOIN materias m ON m.id = hfm.materia_id\nJOIN asignaturas a ON a.clave = m.clave_asignatura\nJOIN profesores p ON p.id = m.profesor_id\nJOIN semestres s ON s.id = m.semestre_id\nWHERE s.es_actual = TRUE\nGROUP BY a.clave, a.nombre, p.nombre_completo\nORDER BY total_selecciones DESC\nLIMIT 10;"
+                }
+            ]
+        }
+    ]
+}

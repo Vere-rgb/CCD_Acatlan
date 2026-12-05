@@ -19,8 +19,9 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
     GRANT SELECT, UPDATE (es_anomalia) ON evaluaciones_docentes TO ${ETL_DB_USER};
     GRANT SELECT ON semestres TO ${ETL_DB_USER};
 
-    -- Permisos para el Servicio Web (Lectura de catálogos + escritura acotada)
+    -- Permisos para el Servicio Web y Grafana (Lectura de catálogos + escritura acotada + monitoreo)
     GRANT SELECT ON ALL TABLES IN SCHEMA public TO ${WEB_DB_USER};
+    GRANT pg_read_all_stats TO ${WEB_DB_USER};
     GRANT INSERT, UPDATE, DELETE ON
         usuarios, historial_academico, horarios_favoritos, horario_favorito_materias
     TO ${WEB_DB_USER};
