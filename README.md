@@ -127,3 +127,44 @@ docker compose up -d --build
 * **Detener servicios conservando volúmenes:** `docker compose down`
 * **Reiniciar un servicio específico:** `docker compose restart grafana`
 * **Reconstruir desde cero eliminando volúmenes (reinicializa SQL):** `docker compose down -v && docker compose up -d --build`
+
+## 8. Interfaz de Usuario (Frontend)
+
+El proyecto incorpora una aplicación web desarrollada con **Next.js**, **React** y **TypeScript**, encargada de proporcionar la interfaz de interacción para los usuarios del sistema CCD-Acatlán.
+
+El frontend se encuentra organizado de manera independiente dentro del directorio `ccd-acatlan/`, permitiendo desacoplar la presentación visual de la infraestructura de datos y los procesos de backend.
+
+### Tecnologías utilizadas
+
+- **Next.js:** Framework de React para la construcción de la aplicación web.
+- **React:** Desarrollo de interfaces mediante componentes reutilizables.
+- **TypeScript:** Tipado estático para mejorar la organización y mantenibilidad del código.
+- **CSS / Tailwind CSS:** Implementación de estilos y diseño responsivo.
+
+### Organización del frontend
+
+La aplicación mantiene una estructura modular que separa las páginas, componentes reutilizables, servicios de comunicación, hooks personalizados e interfaces de TypeScript.
+
+### Responsabilidades principales
+
+- Presentación de los módulos y funcionalidades del sistema.
+- Navegación entre las diferentes secciones de la aplicación.
+- Construcción de interfaces y componentes reutilizables.
+- Visualización de información académica y docente.
+- Preparación de la capa de presentación para su comunicación con los servicios del backend.
+
+### Ejecución del frontend
+
+Desde el directorio principal del repositorio:
+
+```bash
+cd ccd-acatlan
+npm install
+npm run dev
+```
+
+La aplicación estará disponible en:
+
+`http://localhost:3000`
+
+**Nota:** La ejecución anterior corresponde al modo de desarrollo de Next.js.
